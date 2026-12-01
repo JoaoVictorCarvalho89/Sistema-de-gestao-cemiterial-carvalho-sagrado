@@ -192,3 +192,17 @@ CREATE TABLE IF NOT EXISTS Compra (
         FOREIGN KEY (idProduto)
         REFERENCES Produto(idProduto)
 );
+
+-- =========================================================================
+-- ETAPA 1: AJUSTES EM TABELAS (ALTER TABLE)
+-- =========================================================================
+
+-- Regra de Negócio 1 (Tabela Jazigo): 
+-- o Cemitério identificou a necessidade de registrar a data da última vistoria/manutenção dos Jazigos 
+-- ampliamos o campo 'tipo' de VARCHAR(50) para VARCHAR(100) para 
+-- comportar nomenclaturas completas de planos (ex: 'Jazigo Perpétuo Familiar Luxo - Ala Norte').
+ALTER TABLE Jazigo
+    ADD COLUMN data_ultima_vistoria DATE NOT NULL DEFAULT (CURRENT_DATE),
+    MODIFY COLUMN tipo VARCHAR(100) NOT NULL;
+
+ALTER TABLE 

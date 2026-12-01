@@ -157,3 +157,4 @@ VALUES
     (3, 'Memoriais', 'Placas comemorativas em bronze, lápides em mármore e itens de identificação permanente.', '2026-02-01'),
     (4, 'Velas e Paramentos', 'Velas votivas, castiçais e artigos religiosos para cerimônias e homenagens.', '2026-02-05'),
     (5, 'Jardinagem e Conservação', 'Vasos, insumos e itens de manutenção estética para jazigos e túmulos.', '2026-02-05');
+

@@ -55,3 +55,11 @@ SELECT
     j.numero AS 'Número do Jazigo',
     j.tipo AS 'Tipo de Jazigo'
 FROM Falecido f INNER JOIN Jazigo j ON f.idJazigo = j.idJazigo;
+
+SELECT 
+    u.idUnidadeRegional AS 'ID da Unidade',
+    u.nome AS 'Nome da Unidade',
+    f.idfuncionario AS 'Código do Funcionario',
+    f.nome AS 'Número do Funcionario',
+    f.cpfFuncionario AS 'Tipo ddo Funcionario'
+FROM Funcionario f INNER JOIN UnidadeRegional u ON f.idFuncionario = u.idUnidadeRegional;
