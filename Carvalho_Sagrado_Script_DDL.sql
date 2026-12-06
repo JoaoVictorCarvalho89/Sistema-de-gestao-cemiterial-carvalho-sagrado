@@ -7,7 +7,7 @@ DROP DATABASE IF EXISTS CemiterioCarvalhoSagradoDB;
 
 -- Criação do banco de dados
 CREATE DATABASE IF NOT EXISTS CemiterioCarvalhoSagradoDB;
-USE CemiterioCarvalhoSagradoDB; -- Seleciona o banco de dados CemiterioCarvalhoSagradoDB para criação de tabelas
+USE CemiterioCarvalhoSagradoDB; -- Seleciona o banco de dados CemiterioCarvalhoSagradoDB para criar tabelas
 
 -- =========================================================================
 --  TABELA UNIDADE REGIONAL (Entidade Forte)
@@ -199,11 +199,12 @@ CREATE TABLE IF NOT EXISTS Compra (
 -- ETAPA 1: AJUSTES EM TABELAS (ALTER TABLE)
 -- =========================================================================
 
--- Adição de descontos também para produtos.
+-- Adição de descontos também para produtos, já que antes só havia para serviços.
 ALTER TABLE Compra
     ADD desconto DECIMAL(10, 2) NOT NULL DEFAULT 0.00 CHECK (desconto >= 0);
 
 -- Coluna de status para facilitar visualmente a consulta.
+-- Ao consultar os dados, não é necessário calcular se o contrato está dentro da validade.
 ALTER TABLE Contrata
     ADD COLUMN status_contrato VARCHAR(20) NOT NULL DEFAULT 'Vigente'
     CHECK (status_contrato IN ('Vigente', 'Concluído', 'Cancelado'));
