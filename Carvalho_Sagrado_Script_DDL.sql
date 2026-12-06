@@ -199,21 +199,18 @@ CREATE TABLE IF NOT EXISTS Compra (
 -- ETAPA 1: AJUSTES EM TABELAS (ALTER TABLE)
 -- =========================================================================
 
--- Regra de Negócio 1 (Tabela Jazigo): 
--- o Cemitério identificou a necessidade de registrar a data da última vistoria/manutenção dos Jazigos 
--- ampliamos o campo 'tipo' de VARCHAR(50) para VARCHAR(100) para 
--- comportar nomenclaturas completas de planos (ex: 'Jazigo Perpétuo Familiar Luxo - Ala Norte').
-ALTER TABLE Jazigo
-    ADD COLUMN data_ultima_vistoria DATE NOT NULL DEFAULT (CURRENT_DATE),
-    MODIFY COLUMN tipo VARCHAR(100) NOT NULL;
-
+-- Coluna de status para facilitar visualmente a consulta.
 ALTER TABLE Contrata
     ADD COLUMN status_contrato VARCHAR(20) NOT NULL DEFAULT 'Vigente'
     CHECK (status_contrato IN ('Vigente', 'Concluído', 'Cancelado'));
 
--- Adicionando nova coluna com data da última manutenção para controle
+/* Nova Regra de Negócio (Tabela Jazigo): 
+o Cemitério identificou a necessidade de registrar a data da última vistoria/manutenção dos Jazigos 
+ampliamos o campo 'tipo' de VARCHAR(50) para VARCHAR(100) para 
+comportar nomenclaturas completas de planos (ex: 'Jazigo Perpétuo Familiar Luxo - Ala Norte'). */
 ALTER TABLE Jazigo
     ADD COLUMN data_ultima_manutencao DATE NOT NULL DEFAULT (CURRENT_DATE);
+    MODIFY COLUMN tipo VARCHAR(100) NOT NULL;
 
 /* O CEO do Cemitério Carvalho Sagrado optou por otimizar 
 o banco de dados reduzindo o peso da variável "nome", 

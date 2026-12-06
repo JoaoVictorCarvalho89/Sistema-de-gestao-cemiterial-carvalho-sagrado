@@ -51,6 +51,29 @@ SELECT
     s.nome AS 'Serviço Contratado',
     s.preco AS 'Valor (R$)'
 FROM Cliente c LEFT JOIN Contrata co ON c.idCliente = co.idCliente INNER JOIN Servico s   ON co.idServico = s.idServico;
+ORDER BY co.data_contratacao DESC, (s.preco - co.desconto) DESC; -- Ordem decrescente
+ORDER BY co.data_contratacao ASC, (s.preco - co.desconto) ASC; -- Ordem crescente
+
+-- Cliente e Produto
+SELECT 
+    c.idCliente AS 'Código do Cliente',
+    c.nome AS 'Nome do Cliente',
+    p.idProduto AS 'Código do Produto',
+    p.nome AS 'Produto Comprado',
+    p.preco AS 'Valor (R$)'
+FROM Cliente c INNER JOIN Compra co ON c.idCliente = co.idCliente INNER JOIN Produto p ON co.idProduto = p.idProduto;
+-- Left Join
+SELECT 
+    c.idCliente AS 'Código do Cliente',
+    c.nome AS 'Nome do Cliente',
+    p.idProduto AS 'Código do Produto',
+    p.nome AS 'Produto Contratado',
+    p.preco AS 'Valor (R$)'
+    co.quantidade AS 'Quantidade Comprada',
+    (p.preco * co.quantidade) AS 'Valor Total (R$)'
+FROM Cliente c INNER JOIN Compra co ON c.idCliente = co.idCliente INNER JOIN Produto p ON co.idProduto = p.idProduto;
+ORDER BY co.data_compra DESC, (p.preco - co.desconto) DESC; -- Ordem decrescente
+ORDER BY co.data_compra ASC, (p.preco - co.desconto) ASC; -- Ordem crescente
 
 -- Funcionário e Serviço
 SELECT 
