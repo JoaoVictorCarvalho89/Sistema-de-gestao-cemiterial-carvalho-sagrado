@@ -42,38 +42,28 @@ SELECT
     s.idServico AS 'Código do Serviço',
     s.nome AS 'Serviço Contratado',
     s.preco AS 'Valor (R$)'
-FROM Cliente c INNER JOIN Contrata co ON c.idCliente = co.idCliente INNER JOIN Servico s   ON co.idServico = s.idServico;
--- Left Join
-SELECT 
-    c.idCliente AS 'Código do Cliente',
-    c.nome AS 'Nome do Cliente',
-    s.idServico AS 'Código do Serviço',
-    s.nome AS 'Serviço Contratado',
-    s.preco AS 'Valor (R$)'
-FROM Cliente c LEFT JOIN Contrata co ON c.idCliente = co.idCliente INNER JOIN Servico s   ON co.idServico = s.idServico;
-ORDER BY co.data_contratacao DESC, (s.preco - co.desconto) DESC; -- Ordem decrescente
-ORDER BY co.data_contratacao ASC, (s.preco - co.desconto) ASC; -- Ordem crescente
+FROM Cliente c INNER JOIN Contrata co ON c.idCliente = co.idCliente INNER JOIN Servico s   ON co.idServico = s.idServico
+-- FROM Cliente c LEFT JOIN Contrata co ON c.idCliente = co.idCliente LEFT JOIN Servico s   ON co.idServico = s.idServico
 
--- Cliente e Produto
+-- ORDER BY co.data_contratacao DESC, (s.preco - co.desconto) DESC; -- Ordem decrescente
+-- ORDER BY co.data_contratacao ASC, (s.preco - co.desconto) ASC; -- Ordem crescente
+; --fim da instrução
+
 SELECT 
     c.idCliente AS 'Código do Cliente',
     c.nome AS 'Nome do Cliente',
     p.idProduto AS 'Código do Produto',
     p.nome AS 'Produto Comprado',
-    p.preco AS 'Valor (R$)'
-FROM Cliente c INNER JOIN Compra co ON c.idCliente = co.idCliente INNER JOIN Produto p ON co.idProduto = p.idProduto;
--- Left Join
-SELECT 
-    c.idCliente AS 'Código do Cliente',
-    c.nome AS 'Nome do Cliente',
-    p.idProduto AS 'Código do Produto',
-    p.nome AS 'Produto Contratado',
-    p.preco AS 'Valor (R$)'
-    co.quantidade AS 'Quantidade Comprada',
-    (p.preco * co.quantidade) AS 'Valor Total (R$)'
-FROM Cliente c INNER JOIN Compra co ON c.idCliente = co.idCliente INNER JOIN Produto p ON co.idProduto = p.idProduto;
-ORDER BY co.data_compra DESC, (p.preco - co.desconto) DESC; -- Ordem decrescente
-ORDER BY co.data_compra ASC, (p.preco - co.desconto) ASC; -- Ordem crescente
+    p.preco AS 'Valor Unitário (R$)',
+    co.quantidade AS 'Qtd.',
+    co.desconto AS 'Desconto (R$)',
+    ((p.preco * co.quantidade) - co.desconto) AS 'Valor Líquido (R$)'
+FROM Cliente c INNER JOIN Compra co ON c.idCliente = co.idCliente INNER JOIN Produto p ON co.idProduto = p.idProduto
+-- FROM Cliente c LEFT JOIN Compra co ON c.idCliente = co.idCliente LEFT JOIN Produto p ON co.idProduto = p.idProduto
+
+-- ORDER BY co.data_compra DESC, ((p.preco * co.quantidade) - co.desconto) DESC -- Ordem decrescente
+-- ORDER BY co.data_compra ASC, ((p.preco * co.quantidade) - co.desconto) ASC -- Ordem crescente
+; -- fim da instrução
 
 -- Funcionário e Serviço
 SELECT 
@@ -81,14 +71,9 @@ SELECT
     f.nome AS 'Nome Funcionario',
     s.idServico AS 'Código do Serviço',
     s.nome AS 'Nome do Serviço'
-FROM Funcionario f INNER JOIN Execucao ex ON f.idFuncionario = ex.idFuncionario INNER JOIN Servico s ON ex.idServico = s.idServico;
--- Left Join
-SELECT 
-	f.idFuncionario AS 'Código do Funcionario',
-    f.nome AS 'Nome Funcionario',
-    s.idServico AS 'Código do Serviço',
-    s.nome AS 'Nome do Serviço'
-FROM Funcionario f LEFT JOIN Execucao ex ON f.idFuncionario = ex.idFuncionario INNER JOIN Servico s ON ex.idServico = s.idServico;
+FROM Funcionario f INNER JOIN Execucao ex ON f.idFuncionario = ex.idFuncionario INNER JOIN Servico s ON ex.idServico = s.idServico
+-- FROM Funcionario f LEFT JOIN Execucao ex ON f.idFuncionario = ex.idFuncionario LEFT JOIN Servico s ON ex.idServico = s.idServico
+; -- fim da instrução
 
 -- Falecido e Jazigo
 SELECT 
@@ -97,15 +82,9 @@ SELECT
     j.idJazigo AS 'Código do Jazigo',
     j.numero AS 'Número do Jazigo',
     j.tipo AS 'Tipo de Jazigo'
-FROM Falecido f INNER JOIN Jazigo j ON f.idJazigo = j.idJazigo;
--- Left Join
-SELECT 
-    f.idFalecido AS 'Código do Falecido',
-    f.nome AS 'Nome do Falecido',
-    j.idJazigo AS 'Código do Jazigo',
-    j.numero AS 'Número do Jazigo',
-    j.tipo AS 'Tipo de Jazigo'
-FROM Falecido f LEFT JOIN Jazigo j ON f.idJazigo = j.idJazigo;
+FROM Falecido f INNER JOIN Jazigo j ON f.idJazigo = j.idJazigo
+--FROM Falecido f LEFT JOIN Jazigo j ON f.idJazigo = j.idJazigo
+; -- fim da instrução
 
 -- Unidade Regional e Funcionário
 SELECT 
@@ -114,15 +93,9 @@ SELECT
     f.idfuncionario AS 'Código do Funcionario',
     f.nome AS 'Número do Funcionario',
     f.cpfFuncionario AS 'Tipo do Funcionario'
-FROM Funcionario f INNER JOIN UnidadeRegional u ON f.idFuncionario = u.idUnidadeRegional;
--- Left Join
-SELECT 
-    u.idUnidadeRegional AS 'ID da Unidade',
-    u.nome AS 'Nome da Unidade',
-    f.idfuncionario AS 'Código do Funcionario',
-    f.nome AS 'Número do Funcionario',
-    f.cpfFuncionario AS 'Tipo do Funcionario'
-FROM Funcionario f LEFT JOIN UnidadeRegional u ON f.idFuncionario = u.idUnidadeRegional;
+FROM Funcionario f INNER JOIN UnidadeRegional u ON f.idFuncionario = u.idUnidadeRegional
+-- FROM Funcionario f LEFT JOIN UnidadeRegional u ON f.idFuncionario = u.idUnidadeRegional
+; -- fim da instrução
 
 -- =========================================================================
 -- SANEAMENTO (UPDATES)

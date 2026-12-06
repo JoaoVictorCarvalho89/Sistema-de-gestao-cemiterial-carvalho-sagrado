@@ -199,6 +199,10 @@ CREATE TABLE IF NOT EXISTS Compra (
 -- ETAPA 1: AJUSTES EM TABELAS (ALTER TABLE)
 -- =========================================================================
 
+-- Adição de descontos também para produtos.
+ALTER TABLE Compra
+    ADD desconto DECIMAL(10, 2) NOT NULL DEFAULT 0.00 CHECK (desconto >= 0);
+
 -- Coluna de status para facilitar visualmente a consulta.
 ALTER TABLE Contrata
     ADD COLUMN status_contrato VARCHAR(20) NOT NULL DEFAULT 'Vigente'
