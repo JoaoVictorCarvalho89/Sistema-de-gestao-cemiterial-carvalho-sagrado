@@ -209,7 +209,7 @@ o Cemitério identificou a necessidade de registrar a data da última vistoria/m
 ampliamos o campo 'tipo' de VARCHAR(50) para VARCHAR(100) para 
 comportar nomenclaturas completas de planos (ex: 'Jazigo Perpétuo Familiar Luxo - Ala Norte'). */
 ALTER TABLE Jazigo
-    ADD COLUMN data_ultima_manutencao DATE NOT NULL DEFAULT (CURRENT_DATE);
+    ADD COLUMN data_ultima_manutencao DATE NOT NULL DEFAULT (CURRENT_DATE),
     MODIFY COLUMN tipo VARCHAR(100) NOT NULL;
 
 /* O CEO do Cemitério Carvalho Sagrado optou por otimizar 

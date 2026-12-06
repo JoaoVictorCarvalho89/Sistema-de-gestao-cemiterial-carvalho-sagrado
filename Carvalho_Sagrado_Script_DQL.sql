@@ -144,10 +144,10 @@ SELECT
     numero, 
     tipo, 
     status_jazigo, 
-    data_ultima_vistoria,
-    DATEDIFF(CURDATE(), data_ultima_vistoria) AS dias_sem_manutencao
+    data_ultima_manutencao,
+    DATEDIFF(CURDATE(), data_ultima_manutencao) AS dias_sem_manutencao
 FROM Jazigo
-WHERE data_ultima_vistoria <= DATE_SUB(CURDATE(), INTERVAL 180 DAY);
+WHERE data_ultima_manutencao <= DATE_SUB(CURDATE(), INTERVAL 180 DAY);
 
 -- 3. Monitorar vendas e contratações no mês atual
 SELECT
