@@ -31,6 +31,41 @@ SELECT * FROM UnidadeRegional;
 SELECT nome FROM UnidadeRegional; 
 SELECT IdUnidadeRegional AS 'Código da Unidade', nome AS 'Nome da Unidade' FROM UnidadeRegional;
 
+-- CONSULTA 5: Listar todas as categorias cadastradas
+SELECT * FROM Categoria;
+SELECT nome FROM Categoria; 
+SELECT idCategoria AS 'Código da Categoria', nome AS 'Categoria' FROM Categoria;
+
+-- CONSULTA 6: Listar todos os produtos cadastrados
+SELECT * FROM Produto;
+SELECT nome FROM Produto; 
+SELECT idProduto AS 'Código do Produto', nome AS 'Produto' FROM Produto;
+
+-- CONSULTA 7: Listar todos os jazigos cadastrados
+SELECT * FROM Jazigo;
+SELECT numero FROM Jazigo; 
+SELECT idJazigo AS 'Código do Jazigo', numero AS 'Número do Jazigo' FROM Jazigo;
+
+-- CONSULTA 8: Listar todos os falecidos cadastrados
+SELECT * FROM Falecido;
+SELECT nome FROM Falecido; 
+SELECT idFalecido AS 'Código do Falecido', nome AS 'Nome do Falecido' FROM Falecido;
+
+-- CONSULTA 9: Listar todas as execuções de serviços registradas
+SELECT * FROM Execucao;
+SELECT data_execucao FROM Execucao; 
+SELECT idFuncionario AS 'Código do Funcionário', idServico AS 'Código do Serviço', data_execucao AS 'Data da Execução' FROM Execucao;
+
+-- CONSULTA 10: Listar todas as contratações de serviços registradas
+SELECT * FROM Contrata;
+SELECT data_contratacao FROM Contrata; 
+SELECT idCliente AS 'Código do Cliente', idServico AS 'Código do Serviço', data_contratacao AS 'Data da Contratação' FROM Contrata;
+
+-- CONSULTA 11: Listar todas as compras de produtos registradas
+SELECT * FROM Compra;
+SELECT data_compra FROM Compra; 
+SELECT idCliente AS 'Código do Cliente', idProduto AS 'Código do Produto', data_compra AS 'Data da Compra' FROM Compra;
+
 -- -------------------------------------------------------------------------
 -- CONSULTA 3: Cruzamento de Dados (INNER JOIN e LEFT JOIN)
 -- -------------------------------------------------------------------------
@@ -109,7 +144,7 @@ WHERE idProduto IN (1, 3);
 -- 2. Monitorar preços dos Serviços para revisão
 SELECT idServico, nome, preco 
 FROM Servico 
-WHERE idServico IN (2, 4);
+WHERE idServico IN (1, 4);
 
 -- 2. Rotina de vistoria e manutenção de Jazigos
 SELECT 
