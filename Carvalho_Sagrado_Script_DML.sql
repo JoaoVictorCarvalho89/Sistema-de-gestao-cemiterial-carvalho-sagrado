@@ -2,18 +2,18 @@
 -- SCRIPT SQL DML: MODELO FÍSICO - CEMITÉRIO CARVALHO SAGRADO
 -- =========================================================================
 
--- =========================================================================
--- INSERTS: INSERINDO DADOS NAS TABELAS
--- Inserções de dados fictícios para manipulação 
--- =========================================================================
+/* =========================================================================
+    INSERTS: INSERINDO DADOS NAS TABELAS
+    Inserções de dados fictícios para manipulação 
+========================================================================= */
 
 USE CemiterioCarvalhoSagradoDB; -- Seleciona o banco de dados CemiterioCarvalhoSagradoDB para inserção de dados
 
--- =========================================================================
--- Cenário 1 — Expansão da marca com novas Unidades Regionais e Infraestrutura de Jazigos: 
--- Carvalho Sagrado cadastrou suas 5 unidades regionais e mapeou os jazigos 
--- iniciais disponíveis em cada unidade antes de qualquer sepultamento.
--- =========================================================================
+/* =========================================================================
+    Cenário 1 — Expansão da marca com novas Unidades Regionais e Infraestrutura de Jazigos: 
+    Carvalho Sagrado cadastrou suas 5 unidades regionais e mapeou os jazigos 
+    iniciais disponíveis em cada unidade antes de qualquer sepultamento.
+========================================================================= */
 
 INSERT INTO UnidadeRegional (idUnidadeRegional, nome, endereco, telefone) 
 VALUES 
@@ -31,12 +31,12 @@ VALUES
     (4, 202, 'Gaveta Individual', 'Ocupado', 1, 2),    -- Totalmente ocupado (1 vaga = 1 falecido)
     (5, 301, 'Jardim Familiar', 'Disponível', 6, 3);   -- Ainda possui 5 vagas livres após 1 sepultamento
 
--- =========================================================================
--- Cenário 2 — Contratação de Equipe e Catálogo de Produtos e Serviços:
--- Com as unidades estruturadas, a diretoria contratou a equipe operacional 
--- (sepultadores, tanatopractores, gerentes e jardineiros) e definiu a tabela 
--- oficial de serviços funerários e produtos memoriais.
--- =========================================================================
+/* =========================================================================
+    Cenário 2 — Contratação de Equipe e Catálogo de Produtos e Serviços:
+    Com as unidades estruturadas, a diretoria contratou a equipe operacional 
+    (sepultadores, tanatopractores, gerentes e jardineiros) e definiu a tabela 
+    oficial de serviços funerários e produtos memoriais.
+========================================================================= */
 
 INSERT INTO Funcionario (idFuncionario, cpfFuncionario, nome, telefone, ocupacao, status_funcionario, idUnidadeRegional)
 VALUES
@@ -62,12 +62,12 @@ VALUES
     (4, 'Placa Memorial em Bronze Personalizada', 850.00, 3),     -- Categoria: Memoriais
     (5, 'Lápide em Mármore Polido', 1800.00, 3);                  -- Categoria: Memoriais
 
--- =========================================================================
--- Cenário 3 — Cadastro de Clientes Titulares e Registro de Óbitos:
--- Durante os primeiros meses de operação, cinco famílias procuraram as 
--- unidades para realizar o cadastro dos titulares responsáveis e registrar 
--- o sepultamento de seus entes queridos nos respectivos jazigos.
--- =========================================================================
+/* =========================================================================
+    Cenário 3 — Cadastro de Clientes Titulares e Registro de Óbitos:
+    Durante os primeiros meses de operação, cinco famílias procuraram as 
+    unidades para realizar o cadastro dos titulares responsáveis e registrar 
+    o sepultamento de seus entes queridos nos respectivos jazigos.
+========================================================================= */
 
 INSERT INTO Cliente (idCliente, cpfCliente, nome, dataNascimento, dataInscricao, email, endereco, senha, telefone) 
 VALUES 
@@ -85,12 +85,12 @@ VALUES
     (4, 'OB789123456-04', 'Helena Maria Souza', '1965-01-25', '44400099955', 4, 4),     -- Ocupou o jazigo individual 4
     (5, 'OB321654987-05', 'Gabriel Ferreira Lima', '1998-09-05', '55500099944', 5, 5);  -- Ocupou 1 das 6 vagas do jazigo familiar 5
 
--- =========================================================================
--- Cenário 4 — Contratação de Serviços e Aquisição de Produtos Funerários:
--- Para a realização das cerimônias, homenagens e manutenção dos jazigos, 
--- os clientes contrataram serviços específicos (alguns com desconto comercial) 
--- e adquiriram urnas, coroas de flores e memoriais.
--- =========================================================================
+/* =========================================================================
+    Cenário 4 — Contratação de Serviços e Aquisição de Produtos Funerários:
+    Para a realização das cerimônias, homenagens e manutenção dos jazigos, 
+    os clientes contrataram serviços específicos (alguns com desconto comercial) 
+    e adquiriram urnas, coroas de flores e memoriais.
+========================================================================= */
 
 INSERT INTO Contrata (idCliente, idServico, data_contratacao, desconto)
 VALUES 
@@ -108,12 +108,12 @@ VALUES
     (3, 4, '2026-05-20', 1), -- Mariana comprou 1 Placa Memorial em Bronze
     (4, 5, '2026-06-25', 1); -- Roberto comprou 1 Lápide em Mármore
 
--- =========================================================================
--- Cenário 5 — Execução Operacional dos Serviços Contratados:
--- Por fim, os funcionários designados em cada unidade regional executaram 
--- os serviços contratados pelos clientes, registrando a data e a duração 
--- de cada atendimento operacional.
--- =========================================================================
+/* =========================================================================
+    Cenário 5 — Execução Operacional dos Serviços Contratados:
+    Por fim, os funcionários designados em cada unidade regional executaram 
+    os serviços contratados pelos clientes, registrando a data e a duração 
+    de cada atendimento operacional.
+========================================================================= */
 
 INSERT INTO Execucao (idFuncionario, idServico, data_execucao, duracao)
 VALUES
@@ -123,14 +123,14 @@ VALUES
     (5, 5, '2026-05-16', '03:00:00'), -- Ricardo (Jardineiro) realizou Jardinagem Anual
     (1, 3, '2026-06-21', '01:45:00'); -- Carlos (Sepultador) realizou segundo Sepultamento Standard
 
--- =========================================================================
--- Cenário 6 — Inovação Digital e Memorial Interativo com Inteligência Artificial:
--- Buscando diferenciar-se da concorrência, a equipe de marketing do Cemitério 
--- Carvalho Sagrado lançou um serviço web exclusivo de duração contínua em 
--- parceria com a Big Tech fictícia "EternumAI". O serviço, disponível no plano 
--- funerário mais completo por R$ 100,00 mensais, eterniza a personalidade do 
--- ente querido em um chatbot de IA para que a família possa "revisitá-lo".
--- =========================================================================
+/* =========================================================================
+    Cenário 6 — Inovação Digital e Memorial Interativo com Inteligência Artificial:
+    Buscando diferenciar-se da concorrência, a equipe de marketing do Cemitério 
+    Carvalho Sagrado lançou um serviço web exclusivo de duração contínua em 
+    parceria com a Big Tech fictícia "EternumAI". O serviço, disponível no plano 
+    funerário mais completo por R$ 100,00 mensais, eterniza a personalidade do 
+    ente querido em um chatbot de IA para que a família possa "revisitá-lo".
+========================================================================= */
 
 INSERT INTO Servico (idServico, nome, descricao, preco)
 VALUES
@@ -144,11 +144,11 @@ INSERT INTO Execucao (idFuncionario, idServico, data_execucao, duracao)
 VALUES
     (2, 6, '2026-07-16', '01:00:00'); -- Beatriz (Atendente Comercial) realizou a ativação e integração web do perfil na plataforma EternumAI
 
--- =========================================================================
--- Cenário 7 — Para gerenciar melhor as categorias de produtos visando possíveis
--- alterações e adições de novas categorias para produtos, inserimos novas linhas 
--- referentes às categorias já existentes na nova tabela
--- =========================================================================
+/* =========================================================================
+    Cenário 7 — Para gerenciar melhor as categorias de produtos visando possíveis
+    alterações e adições de novas categorias para produtos, inserimos novas linhas 
+    referentes às categorias já existentes na nova tabela
+========================================================================= */
 
 INSERT INTO Categoria (idCategoria, nome, descricao, data_criacao)
 VALUES
