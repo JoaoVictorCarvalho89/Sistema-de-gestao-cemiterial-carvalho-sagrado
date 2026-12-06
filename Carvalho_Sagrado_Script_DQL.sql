@@ -19,12 +19,12 @@ SELECT IdCliente AS 'Código do Cliente', nome AS 'Nome' FROM Cliente;
 -- CONSULTA 2: Listar todos os serviços cadastrados
 SELECT * FROM Servico;
 SELECT nome FROM Servico; 
-SELECT IdServico AS 'Código do Servico', nome AS 'Servico' FROM Servico;
+SELECT IdServico AS 'Código do Servico', nome AS 'Servico', preco AS 'Valor (R$)' FROM Servico;
 
 -- CONSULTA 3: Listar todos os funcionários cadastrados
 SELECT * FROM Funcionario;
 SELECT nome FROM Funcionario; 
-SELECT IdFuncionario AS 'Código do Funcionario', nome AS 'Funcionario' FROM Funcionario;
+SELECT IdFuncionario AS 'Código do Funcionario', cpfFuncionario AS 'CPF', nome AS 'Funcionario', ocupacao AS 'Ocupação', status_funcionario AS 'Status' FROM Funcionario;
 
 -- CONSULTA 4: Listar todos os Unidades Regionais cadastrados
 SELECT * FROM UnidadeRegional;
@@ -39,17 +39,17 @@ SELECT idCategoria AS 'Código da Categoria', nome AS 'Categoria' FROM Categoria
 -- CONSULTA 6: Listar todos os produtos cadastrados
 SELECT * FROM Produto;
 SELECT nome FROM Produto; 
-SELECT idProduto AS 'Código do Produto', nome AS 'Produto' FROM Produto;
+SELECT idProduto AS 'Código do Produto', nome AS 'Produto', preco AS 'Valor (R$)' FROM Produto;
 
 -- CONSULTA 7: Listar todos os jazigos cadastrados
 SELECT * FROM Jazigo;
 SELECT numero FROM Jazigo; 
-SELECT idJazigo AS 'Código do Jazigo', numero AS 'Número do Jazigo' FROM Jazigo;
+SELECT idJazigo AS 'Código do Jazigo', idUnidadeRegional AS 'Código da Unidade', numero AS 'Número do Jazigo', tipo AS 'Tipo do Jazigo', status_jazigo AS 'Status do Jazigo' FROM Jazigo;
 
 -- CONSULTA 8: Listar todos os falecidos cadastrados
 SELECT * FROM Falecido;
 SELECT nome FROM Falecido; 
-SELECT idFalecido AS 'Código do Falecido', nome AS 'Nome do Falecido' FROM Falecido;
+SELECT idFalecido AS 'Código do Falecido', nome AS 'Nome do Falecido', cpf AS 'CPF' FROM Falecido;
 
 -- CONSULTA 9: Listar todas as execuções de serviços registradas
 SELECT * FROM Execucao;
