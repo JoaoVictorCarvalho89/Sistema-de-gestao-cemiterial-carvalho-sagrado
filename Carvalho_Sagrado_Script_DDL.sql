@@ -207,4 +207,41 @@ ALTER TABLE Jazigo
     ADD COLUMN data_ultima_vistoria DATE NOT NULL DEFAULT (CURRENT_DATE),
     MODIFY COLUMN tipo VARCHAR(100) NOT NULL;
 
-ALTER TABLE 
+ALTER TABLE Contrata
+    ADD COLUMN status_contrato VARCHAR(20) NOT NULL DEFAULT 'Vigente'
+    CHECK (status_contrato IN ('Vigente', 'Concluído', 'Cancelado'));
+
+-- Adicionando nova coluna com data da última manutenção para controle
+ALTER TABLE Jazigo
+    ADD COLUMN data_ultima_manutencao DATE NOT NULL DEFAULT (CURRENT_DATE);
+
+/* O CEO do Cemitério Carvalho Sagrado optou por otimizar 
+o banco de dados reduzindo o peso da variável "nome", 
+que é desnecessariamente grande para algumas tabelas. */
+
+ALTER TABLE UnidadeRegional 
+    MODIFY COLUMN nome VARCHAR(50) NOT NULL;
+
+-- 2. Tabela Cliente (Maior nome atual no DML: 21 caracteres)
+ALTER TABLE Cliente 
+    MODIFY COLUMN nome VARCHAR(85) NOT NULL;
+
+-- 3. Tabela Funcionario (Maior nome atual no DML: 23 caracteres)
+ALTER TABLE Funcionario 
+    MODIFY COLUMN nome VARCHAR(85) NOT NULL;
+
+-- 4. Tabela Servico (Maior nome atual no DML: 49 caracteres)
+ALTER TABLE Servico 
+    MODIFY COLUMN nome VARCHAR(60) NOT NULL;
+
+-- 5. Tabela Categoria (Maior nome atual no DML: 24 caracteres)
+ALTER TABLE Categoria 
+    MODIFY COLUMN nome VARCHAR(30) NOT NULL;
+
+-- 6. Tabela Produto (Maior nome atual no DML: 42 caracteres)
+ALTER TABLE Produto 
+    MODIFY COLUMN nome VARCHAR(60) NOT NULL;
+
+-- 7. Tabela Falecido (Maior nome atual no DML: 22 caracteres)
+ALTER TABLE Falecido 
+    MODIFY COLUMN nome VARCHAR(85) NOT NULL;
