@@ -23,13 +23,26 @@ VALUES
     (4, 'Unidade Paulista Interior - Campinas', 'Rodovia das Acácias, Km 12 - Campinas/SP', '1933337777'),
     (5, 'Unidade Sulista - Curitiba', 'Rua das Araucárias, 410 - Curitiba/PR', '4133338888');
 
+/* =========================================================================
+    NOTA DE MANUTENÇÃO EVOLUTIVA (NORMALIZAÇÃO DE STATUS):
+    Os comandos INSERT originais de Jazigo e Funcionario abaixo foram comentados 
+    porque utilizavam colunas de texto estático ('status_jazigo' e 'status_funcionario'), 
+    que foram substituídas pela chave estrangeira 'idStatus'.
+========================================================================= */
+
+-- -------------------------------------------------------------------------
+-- 1. Tabela Jazigo (Cenário 1)
+-- -------------------------------------------------------------------------
+
+/* INSERT ULTRAPASSADO (Substituído pela versão normalizada abaixo):
 INSERT INTO Jazigo (idJazigo, numero, tipo, status_jazigo, vagas, idUnidadeRegional)
 VALUES
-    (1, 101, 'Perpétuo Familiar', 'Disponível', 4, 1), -- Ainda possui 3 vagas livres após 1 sepultamento
-    (2, 102, 'Individual', 'Ocupado', 1, 1),           -- Totalmente ocupado (1 vaga = 1 falecido)
-    (3, 201, 'Perpétuo Familiar', 'Disponível', 3, 2), -- Ainda possui 2 vagas livres após 1 sepultamento
-    (4, 202, 'Gaveta Individual', 'Ocupado', 1, 2),    -- Totalmente ocupado (1 vaga = 1 falecido)
-    (5, 301, 'Jardim Familiar', 'Disponível', 6, 3);   -- Ainda possui 5 vagas livres após 1 sepultamento
+    (1, 101, 'Perpétuo Familiar', 'Disponível', 4, 1),
+    (2, 102, 'Individual', 'Ocupado', 1, 1),
+    (3, 201, 'Perpétuo Familiar', 'Disponível', 3, 2),
+    (4, 202, 'Gaveta Individual', 'Ocupado', 1, 2),
+    (5, 301, 'Jardim Familiar', 'Disponível', 6, 3);
+*/
 
 /* =========================================================================
     Cenário 2 — Contratação de Equipe e Catálogo de Produtos e Serviços:
@@ -38,6 +51,7 @@ VALUES
     oficial de serviços funerários e produtos memoriais.
 ========================================================================= */
 
+/* INSERT ULTRAPASSADO
 INSERT INTO Funcionario (idFuncionario, cpfFuncionario, nome, telefone, ocupacao, status_funcionario, idUnidadeRegional)
 VALUES
     (1, '11122233344', 'Carlos Alberto Ramos', '11911112222', 'Sepultador', 'Ativo', 1),
@@ -45,6 +59,7 @@ VALUES
     (3, '33344455566', 'João Paulo Ferreira', '21933334444', 'Tanatopractor', 'Ativo', 2),
     (4, '44455566677', 'Luciana Maria Mendonça', '21944445555', 'Gerente Operacional', 'Ativo', 2),
     (5, '55566677788', 'Ricardo Augusto Lima', '31955556666', 'Jardineiro', 'Ativo', 3);
+*/
 
 INSERT INTO Servico (idServico, nome, descricao, preco)
 VALUES
@@ -54,13 +69,20 @@ VALUES
     (4, 'Exumação e Manutenção de Ossuário', 'Procedimento legal de exumação e transferência para ossuário.', 950.00),
     (5, 'Manutenção e Jardinagem Anual de Jazigo', 'Limpeza mensal, poda de grama e conservação de lápide por 12 meses.', 450.00);
 
-INSERT INTO Produto (idProduto, nome, preco, idCategoria)
+/* =========================================================================
+    Tabela Produto (Cenário 2) NOTA (Categoria)
+    Depois de criar a entidade Categoria, este insert ficou obsolteto, pois usa 
+    valores estáticos
+========================================================================= */
+
+/* INSERT INTO Produto (idProduto, nome, preco, idCategoria)
 VALUES
     (1, 'Urna Funerária de Madeira Nobre (Carvalho)', 3500.00, 1), -- Categoria: Urnas
     (2, 'Urna Funerária Ecológica Biodegradável', 2200.00, 1),    -- Categoria: Urnas
     (3, 'Coroa de Flores Naturais Premium', 450.00, 2),            -- Categoria: Ornamentação
     (4, 'Placa Memorial em Bronze Personalizada', 850.00, 3),     -- Categoria: Memoriais
     (5, 'Lápide em Mármore Polido', 1800.00, 3);                  -- Categoria: Memoriais
+ */
 
 /* =========================================================================
     Cenário 3 — Cadastro de Clientes Titulares e Registro de Óbitos:
@@ -92,13 +114,14 @@ VALUES
     e adquiriram urnas, coroas de flores e memoriais.
 ========================================================================= */
 
+/* INSERT ULTRAPASSADO
 INSERT INTO Contrata (idCliente, idServico, data_contratacao, desconto)
 VALUES 
     (1, 1, '2026-03-10', 100.00), -- Ana contratou Tanatopraxia com R$ 100 de desconto
     (1, 2, '2026-03-10', 0.00),   -- Ana contratou Cerimônia de Velório pelo valor integral
     (2, 3, '2026-04-02', 50.00),  -- Carlos Eduardo contratou Sepultamento Standard com desconto
     (3, 5, '2026-05-15', 0.00),   -- Mariana contratou Jardinagem Anual
-    (4, 3, '2026-06-20', 0.00);   -- Roberto contratou Sepultamento Standard
+    (4, 3, '2026-06-20', 0.00);   -- Roberto contratou Sepultamento Standard */
 
 INSERT INTO Compra (idCliente, idProduto, data_compra, quantidade)
 VALUES
@@ -136,9 +159,11 @@ INSERT INTO Servico (idServico, nome, descricao, preco)
 VALUES
     (6, 'Memorial Interativo EternumAI (Assinatura Mensal)', 'Serviço web exclusivo em parceria com a Big Tech EternumAI: recriação conversacional do ente querido via chatbot de IA (plano contínuo).', 100.00);
 
+/* INSERT ULTRAPASSADO 
 INSERT INTO Contrata (idCliente, idServico, data_contratacao, desconto)
 VALUES
     (1, 6, '2026-07-15', 0.00); -- Ana Silva (cliente do plano premium) contratou o chatbot memorial por R$ 100,00/mês
+ */
 
 INSERT INTO Execucao (idFuncionario, idServico, data_execucao, duracao)
 VALUES
@@ -174,3 +199,43 @@ VALUES
     (6, 'Vigente', 'Contrato de serviço em andamento ou ativo.', '2026-02-01'),
     (7, 'Concluído', 'Serviço contratado já executado e encerrado.', '2026-02-01'),
     (8, 'Cancelado', 'Contrato cancelado antes da execução.', '2026-02-01');
+
+-- Versão atualizada dos insert obsoletos para manipulação e testes.
+INSERT INTO Jazigo (idJazigo, numero, tipo, idStatus, vagas, idUnidadeRegional)
+VALUES
+    (1, 101, 'Perpétuo Familiar', 3, 4, 1), -- Ainda possui 3 vagas livres após 1 sepultamento
+    (2, 102, 'Individual', 4, 1, 1),        -- Totalmente ocupado (1 vaga = 1 falecido)
+    (3, 201, 'Perpétuo Familiar', 3, 3, 2), -- Ainda possui 2 vagas livres após 1 sepultamento
+    (4, 202, 'Gaveta Individual', 4, 1, 2), -- Totalmente ocupado (1 vaga = 1 falecido)
+    (5, 301, 'Jardim Familiar', 3, 6, 3);   -- Ainda possui 5 vagas livres após 1 sepultamento
+
+    -- Versão atualizada utilizando idStatus (1 = Ativo):
+INSERT INTO Funcionario (idFuncionario, cpfFuncionario, nome, telefone, ocupacao, idStatus, idUnidadeRegional)
+VALUES
+    (1, '11122233344', 'Carlos Alberto Ramos', '11911112222', 'Sepultador', 1, 1),
+    (2, '22233344455', 'Beatriz Souza Cruz', '11922223333', 'Atendente Comercial', 1, 1),
+    (3, '33344455566', 'João Paulo Ferreira', '21933334444', 'Tanatopractor', 1, 2),
+    (4, '44455566677', 'Luciana Maria Mendonça', '21944445555', 'Gerente Operacional', 1, 2),
+    (5, '55566677788', 'Ricardo Augusto Lima', '31955556666', 'Jardineiro', 1, 3);
+
+INSERT INTO Produto (idProduto, nome, preco, idCategoria)
+VALUES
+    (1, 'Urna Funerária de Madeira Nobre (Carvalho)', 3500.00, 1), -- Categoria: Urnas
+    (2, 'Urna Funerária Ecológica Biodegradável', 2200.00, 1),    -- Categoria: Urnas
+    (3, 'Coroa de Flores Naturais Premium', 450.00, 2),            -- Categoria: Ornamentação
+    (4, 'Placa Memorial em Bronze Personalizada', 850.00, 3),     -- Categoria: Memoriais
+    (5, 'Lápide em Mármore Polido', 1800.00, 3);                  -- Categoria: Memoriais
+
+-- Cenário 4 (Contratos de serviços realizados)
+INSERT INTO Contrata (idCliente, idServico, data_contratacao, desconto, idStatus)
+VALUES 
+    (1, 1, '2026-03-10', 100.00, 7), -- Concluído
+    (1, 2, '2026-03-10', 0.00, 7),   -- Concluído
+    (2, 3, '2026-04-02', 50.00, 7),  -- Concluído
+    (3, 5, '2026-05-15', 0.00, 7),   -- Concluído
+    (4, 3, '2026-06-20', 0.00, 7);   -- Concluído
+
+-- Cenário 6 (Assinatura contínua EternumAI)
+INSERT INTO Contrata (idCliente, idServico, data_contratacao, desconto, idStatus)
+VALUES
+    (1, 6, '2026-07-15', 0.00, 6);   -- Vigente (assinatura mensal ativa)
