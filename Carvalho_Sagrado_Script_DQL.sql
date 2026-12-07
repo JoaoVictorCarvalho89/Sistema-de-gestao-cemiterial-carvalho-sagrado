@@ -77,6 +77,8 @@ SELECT
     s.idServico AS 'Código do Serviço',
     s.nome AS 'Serviço Contratado',
     s.preco AS 'Valor (R$)'
+    co.data_contratacao AS 'Data da Contratação',
+    co.desconto AS 'Desconto (R$)',
 FROM Cliente c INNER JOIN Contrata co ON c.idCliente = co.idCliente INNER JOIN Servico s   ON co.idServico = s.idServico
 -- FROM Cliente c LEFT JOIN Contrata co ON c.idCliente = co.idCliente LEFT JOIN Servico s   ON co.idServico = s.idServico
 
@@ -92,7 +94,8 @@ SELECT
     p.preco AS 'Valor Unitário (R$)',
     co.quantidade AS 'Qtd.',
     co.desconto AS 'Desconto (R$)',
-    ((p.preco * co.quantidade) - co.desconto) AS 'Valor Líquido (R$)'
+    ((p.preco * co.quantidade) - co.desconto) AS 'Valor Líquido (R$)',
+    co.data_compra AS 'Data da Compra'
 FROM Cliente c INNER JOIN Compra co ON c.idCliente = co.idCliente INNER JOIN Produto p ON co.idProduto = p.idProduto
 -- FROM Cliente c LEFT JOIN Compra co ON c.idCliente = co.idCliente LEFT JOIN Produto p ON co.idProduto = p.idProduto
 
@@ -118,7 +121,7 @@ SELECT
     j.numero AS 'Número do Jazigo',
     j.tipo AS 'Tipo de Jazigo'
 FROM Falecido f INNER JOIN Jazigo j ON f.idJazigo = j.idJazigo
---FROM Falecido f LEFT JOIN Jazigo j ON f.idJazigo = j.idJazigo
+-- FROM Falecido f LEFT JOIN Jazigo j ON f.idJazigo = j.idJazigo
 ; -- fim da instrução
 
 -- Unidade Regional e Funcionário
