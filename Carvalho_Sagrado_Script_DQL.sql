@@ -128,8 +128,8 @@ SELECT
     f.idfuncionario AS 'Código do Funcionario',
     f.nome AS 'Número do Funcionario',
     f.cpfFuncionario AS 'Tipo do Funcionario'
-FROM Funcionario f INNER JOIN UnidadeRegional u ON f.idFuncionario = u.idUnidadeRegional
--- FROM Funcionario f LEFT JOIN UnidadeRegional u ON f.idFuncionario = u.idUnidadeRegional
+FROM Funcionario f INNER JOIN UnidadeRegional u ON f.idUnidadeRegional = u.idUnidadeRegional
+-- FROM Funcionario f LEFT JOIN UnidadeRegional u ON f.idUnidadeRegional = u.idUnidadeRegional
 ; -- fim da instrução
 
 -- =========================================================================
