@@ -39,6 +39,17 @@ CREATE TABLE IF NOT EXISTS Cliente (
 );
 
 -- =========================================================================
+--  TABELA STATUS (Entidade forte - Identificada por ID)
+-- =========================================================================
+
+CREATE TABLE IF NOT EXISTS StatusOperacional (
+    idStatus INT UNSIGNED NOT NULL PRIMARY KEY,
+    nome VARCHAR(50) NOT NULL UNIQUE,
+    descricao VARCHAR(80) NOT NULL,
+    data_criacao DATE NOT NULL DEFAULT (CURRENT_DATE)
+);
+
+-- =========================================================================
 --  TABELA FUNCIONÁRIO (Lado N da Unidade Regional)
 -- =========================================================================
 
@@ -200,11 +211,13 @@ CREATE TABLE IF NOT EXISTS Compra (
 -- =========================================================================
 
 -- Adição de descontos também para produtos, já que antes só havia para serviços.
+
 ALTER TABLE Compra
     ADD desconto DECIMAL(10, 2) NOT NULL DEFAULT 0.00 CHECK (desconto >= 0);
 
 -- Coluna de status para facilitar visualmente a consulta.
 -- Ao consultar os dados, não é necessário calcular se o contrato está dentro da validade.
+
 ALTER TABLE Contrata
     ADD COLUMN status_contrato VARCHAR(20) NOT NULL DEFAULT 'Vigente'
     CHECK (status_contrato IN ('Vigente', 'Concluído', 'Cancelado'));
@@ -213,6 +226,7 @@ ALTER TABLE Contrata
 o Cemitério identificou a necessidade de registrar a data da última vistoria/manutenção dos Jazigos 
 ampliamos o campo 'tipo' de VARCHAR(50) para VARCHAR(100) para 
 comportar nomenclaturas completas de planos (ex: 'Jazigo Perpétuo Familiar Luxo - Ala Norte'). */
+
 ALTER TABLE Jazigo
     ADD COLUMN data_ultima_manutencao DATE NOT NULL DEFAULT (CURRENT_DATE),
     MODIFY COLUMN tipo VARCHAR(100) NOT NULL;
@@ -247,3 +261,29 @@ ALTER TABLE Produto
 -- 7. Tabela Falecido (Maior nome atual no DML: 22 caracteres)
 ALTER TABLE Falecido 
     MODIFY COLUMN nome VARCHAR(85) NOT NULL;
+
+/* Para facilitar a alteração de status entre às classes Jazigo, Funcionário e Contrato, a tabela 
+StatusOperacional foi criada. Abaixo estão as alterações necessárias para atuzalização do banco de
+ dados */
+
+ALTER TABLE Funcionario
+    DROP COLUMN status_funcionario,
+    ADD COLUMN idStatus INT UNSIGNED NOT NULL DEFAULT 1, -- Ativo
+    ADD CONSTRAINT fk_funcionario_status
+        FOREIGN KEY (idStatus)
+        REFERENCES StatusOperacional(idStatus);
+
+ALTER TABLE Jazigo
+    DROP COLUMN status_jazigo,
+    ADD COLUMN idStatus INT UNSIGNED NOT NULL DEFAULT 5, -- Indisponível
+    ADD CONSTRAINT fk_jazigo_status
+        FOREIGN KEY (idStatus)
+        REFERENCES StatusOperacional(idStatus);
+
+ALTER TABLE Contrata
+    DROP CHECK contrata_chk_2,
+    DROP COLUMN status_contrato,
+    ADD COLUMN idStatus INT UNSIGNED NOT NULL DEFAULT 6, -- Vigente
+    ADD CONSTRAINT fk_contrata_status
+        FOREIGN KEY (idStatus)
+        REFERENCES StatusOperacional(idStatus);

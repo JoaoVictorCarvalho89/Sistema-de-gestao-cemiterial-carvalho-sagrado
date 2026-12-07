@@ -158,3 +158,19 @@ VALUES
     (4, 'Velas e Paramentos', 'Velas votivas, castiçais e artigos religiosos para cerimônias e homenagens.', '2026-02-05'),
     (5, 'Jardinagem e Conservação', 'Vasos, insumos e itens de manutenção estética para jazigos e túmulos.', '2026-02-05');
 
+/* =========================================================================
+    Cenário 8 — Entidades como Funcionário, Jazigo e Contrato tinha colunas com valores
+    estáticos "ativo", "Inativo", etc. Assim como Categoria, a entidade Status foi criada
+    para facilitar a edição destes valores.
+========================================================================= */
+
+INSERT INTO StatusOperacional (idStatus, nome, descricao, data_criacao)
+VALUES
+    (1, 'Ativo', 'Funcionário em atividade operacional regular na unidade.', '2026-02-01'),
+    (2, 'Inativo', 'Funcionário afastado, desligado ou aguardando ativação.', '2026-02-01'),
+    (3, 'Disponível', 'Jazigo com vagas livres disponível para sepultamento.', '2026-02-01'),
+    (4, 'Ocupado', 'Jazigo com capacidade máxima atingida.', '2026-02-01'),
+    (5, 'Indisponível', 'Jazigo bloqueado, reservado ou em manutenção estrutural.', '2026-02-01'),
+    (6, 'Vigente', 'Contrato de serviço em andamento ou ativo.', '2026-02-01'),
+    (7, 'Concluído', 'Serviço contratado já executado e encerrado.', '2026-02-01'),
+    (8, 'Cancelado', 'Contrato cancelado antes da execução.', '2026-02-01');

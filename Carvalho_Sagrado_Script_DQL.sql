@@ -104,7 +104,7 @@ FROM Cliente c INNER JOIN Compra co ON c.idCliente = co.idCliente INNER JOIN Pro
 ; -- fim da instrução
 
 -- Funcionário e Serviço
-SELECT 
+SELECT
 	f.idFuncionario AS 'Código do Funcionario',
     f.nome AS 'Nome Funcionario',
     s.idServico AS 'Código do Serviço',
@@ -144,11 +144,6 @@ SELECT idProduto, nome, preco
 FROM Produto 
 WHERE idProduto IN (1, 3);
 
--- 2. Monitorar preços dos Serviços para revisão
-SELECT idServico, nome, preco 
-FROM Servico 
-WHERE idServico IN (1, 4);
-
 -- 2. Rotina de vistoria e manutenção de Jazigos
 SELECT 
     idJazigo, 
@@ -177,3 +172,41 @@ SELECT
     status_contrato
 FROM Contrata
 WHERE data_contratacao >= DATE_SUB(CURDATE(), INTERVAL 30 DAY);
+
+/*  4. Jazigos individuais marcados como 'Disponível', mas que já possuem falecido sepultado (inconsistência)
+ e vice-versa, Jazigos marcados como 'Ocupado' mas que não possuem falecido sepultado (inconsistência). */
+SELECT 
+    j.idJazigo, 
+    j.numero, 
+    j.tipo, 
+    j.vagas, 
+    j.idStatus AS 'Status do Jazigo',
+    COUNT(f.idFalecido) AS total_sepultados
+FROM Jazigo j
+INNER JOIN Falecido f ON j.idJazigo = f.idJazigo
+-- LEFT JOIN Falecido f ON j.idJazigo = f.idJazigo
+GROUP BY j.idJazigo, j.numero, j.tipo, j.vagas
+HAVING COUNT(f.idFalecido) >= j.vagas 
+-- HAVING COUNT(f.idFalecido) < j.vagas -- vagas disponíveis
+; -- Fim da instrução
+
+-- 5. Contratos antigos (anteriores a julho/2026) que ainda constam como 'Vigente' (ou status inicial) mas já foram executados
+SELECT 
+    co.idCliente, 
+    co.idServico, 
+    s.nome AS 'Serviço',
+    co.data_contratacao, 
+    ex.data_execucao
+FROM Contrata co
+INNER JOIN Servico s ON co.idServico = s.idServico
+INNER JOIN Execucao ex ON co.idServico = ex.idServico
+WHERE co.data_contratacao < '2026-07-01'; -- Data do último contrato registrado antes da entidade StatusOperacional ser criada.
+
+-- 6. Funcionários com status estático
+SELECT 
+    idFuncionario, 
+    nome, 
+    ocupacao, 
+    idStatus
+FROM Funcionario
+WHERE idStatus = 'Ativo' OR idStatus = 'Inativo'; -- Funcionários sem status definido
