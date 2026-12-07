@@ -78,7 +78,7 @@ SELECT
     s.nome AS 'Serviço Contratado',
     s.preco AS 'Valor (R$)',
     co.data_contratacao AS 'Data da Contratação',
-    co.desconto AS 'Desconto (R$)',
+    co.desconto AS 'Desconto (R$)'
 FROM Cliente c INNER JOIN Contrata co ON c.idCliente = co.idCliente INNER JOIN Servico s   ON co.idServico = s.idServico
 -- FROM Cliente c LEFT JOIN Contrata co ON c.idCliente = co.idCliente LEFT JOIN Servico s   ON co.idServico = s.idServico
 
