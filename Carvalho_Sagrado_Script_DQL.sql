@@ -82,7 +82,7 @@ FROM Cliente c INNER JOIN Contrata co ON c.idCliente = co.idCliente INNER JOIN S
 
 -- ORDER BY co.data_contratacao DESC, (s.preco - co.desconto) DESC; -- Ordem decrescente
 -- ORDER BY co.data_contratacao ASC, (s.preco - co.desconto) ASC; -- Ordem crescente
-; --fim da instrução
+; -- fim da instrução
 
 SELECT 
     c.idCliente AS 'Código do Cliente',
