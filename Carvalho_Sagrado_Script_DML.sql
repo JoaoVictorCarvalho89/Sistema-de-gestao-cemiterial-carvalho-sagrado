@@ -239,3 +239,40 @@ VALUES
 INSERT INTO Contrata (idCliente, idServico, data_contratacao, desconto, idStatus)
 VALUES
     (1, 6, '2026-07-15', 0.00, 6);   -- Vigente (assinatura mensal ativa)
+
+/* =========================================================================
+    Cenário 9 — Movimentações Recentes (Dezembro de 2026):
+    Registros de vendas de produtos e contratações de serviços realizados no 
+    mês atual para alimentar os relatórios e consultas de monitoramento mensal.
+========================================================================= */
+
+-- 1. Novas compras de produtos em dezembro/2026
+INSERT INTO Compra (idCliente, idProduto, data_compra, quantidade, desconto)
+VALUES
+    (2, 4, '2026-12-03', 1, 50.00),  -- Carlos Eduardo comprou 1 Placa Memorial em Bronze com R$ 50 de desconto
+    (3, 3, '2026-12-05', 2, 0.00),   -- Mariana Oliveira comprou 2 Coroas de Flores Naturais Premium
+    (4, 1, '2026-12-07', 1, 200.00); -- Roberto Souza comprou 1 Urna de Carvalho com R$ 200 de desconto
+
+-- 2. Novas contratações de serviços em dezembro/2026 (idStatus: 6 = Vigente, 7 = Concluído)
+INSERT INTO Contrata (idCliente, idServico, data_contratacao, desconto, idStatus)
+VALUES
+    (2, 5, '2026-12-02', 0.00, 6),   -- Carlos Eduardo contratou Manutenção e Jardinagem Anual (Vigente)
+    (3, 6, '2026-12-04', 0.00, 6),   -- Mariana Oliveira assinou o Memorial Interativo EternumAI (Vigente)
+    (4, 4, '2026-12-06', 100.00, 7); -- Roberto Souza contratou Exumação e Manutenção de Ossuário (Concluído)
+
+-- 3. Novos jazigos cadastrados (idStatus: 3 = Disponível, 5 = Indisponível)
+INSERT INTO Jazigo (idJazigo, numero, tipo, idStatus, vagas, idUnidadeRegional, data_ultima_manutencao)
+VALUES
+    (6, 401, 'Jazigo Perpétuo Familiar Luxo - Ala Sul', 3, 4, 4, '2026-03-15'), -- Campinas/SP (sem manutenção há > 180 dias)
+    (7, 402, 'Gaveta Individual', 3, 1, 4, '2026-12-01'),                       -- Campinas/SP (manutenção recente)
+    (8, 501, 'Jardim Familiar', 5, 6, 5, '2026-04-10');                         -- Curitiba/PR (Indisponível / em manutenção)
+
+INSERT INTO Funcionario (idFuncionario, cpfFuncionario, nome, telefone, ocupacao, idStatus, idUnidadeRegional)
+VALUES
+    (6, '66677788899', 'Mariana Costa Nogueira', '19966667777', 'Atendente Comercial', 1, 4), -- Unidade Campinas/SP (Ativo)
+    (7, '77788899900', 'Fernando Henrique Alves', '41977778888', 'Sepultador', 2, 5);         -- Unidade Curitiba/PR (Inativo)
+
+INSERT INTO Funcionario (idFuncionario, cpfFuncionario, nome, telefone, ocupacao, idStatus, idUnidadeRegional)
+VALUES
+    (10, '88899900011', 'Didi Diana', '11988880000', 'Secretária', 1, 1),
+    (11, '99900011122', 'Abraão Pereira', '21999991111', 'Coveiro', 1, 2);

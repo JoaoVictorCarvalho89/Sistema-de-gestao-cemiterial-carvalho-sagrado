@@ -136,24 +136,30 @@ FROM Funcionario f INNER JOIN UnidadeRegional u ON f.idUnidadeRegional = u.idUni
 ; -- fim da instrução
 
 -- =========================================================================
--- SANEAMENTO (UPDATES)
+-- SANEAMENTO (UPDATES) Seguidos dos resultados das consultas
 -- =========================================================================
 
 -- 1. Monitorar preços dos Produtos para revisão
-SELECT idProduto, nome, preco 
-FROM Produto 
-WHERE idProduto IN (1, 3);
+SELECT idProduto, nome, preco FROM Produto 
+WHERE idProduto IN (1, 4);
+-- Resultado:
+/*  1	Urna Funerária de Madeira Nobre (Carvalho)	3500.00
+    3	Coroa de Flores Naturais Premium	450.00 */
 
 -- 2. Rotina de vistoria e manutenção de Jazigos
 SELECT 
     idJazigo, 
     numero, 
     tipo, 
-    status_jazigo, 
+    idStatus, 
     data_ultima_manutencao,
     DATEDIFF(CURDATE(), data_ultima_manutencao) AS dias_sem_manutencao
 FROM Jazigo
 WHERE data_ultima_manutencao <= DATE_SUB(CURDATE(), INTERVAL 180 DAY);
+
+-- Resultado:
+/*  6	401	Jazigo Perpétuo Familiar Luxo - Ala Sul	3	2026-03-15	268
+    8	501	Jardim Familiar	5	2026-04-10	242 */
 
 -- 3. Monitorar vendas e contratações no mês atual
 SELECT
@@ -163,15 +169,23 @@ SELECT
     quantidade
 FROM Compra
 WHERE data_compra >= DATE_SUB(CURDATE(), INTERVAL 30 DAY);
+-- Resultado:
+/*  2	4	2026-12-03	1
+    3	3	2026-12-05	2
+    4	1	2026-12-07	1*/
 
 SELECT
     idCliente,
     idServico,
     data_contratacao,
     desconto,
-    status_contrato
+    idStatus
 FROM Contrata
 WHERE data_contratacao >= DATE_SUB(CURDATE(), INTERVAL 30 DAY);
+-- Resultado:
+/*  2	5	2026-12-02	0.00	6
+    3	6	2026-12-04	0.00	6
+    4	4	2026-12-06	100.00	7 */
 
 /*  4. Jazigos individuais marcados como 'Disponível', mas que já possuem falecido sepultado (inconsistência)
  e vice-versa, Jazigos marcados como 'Ocupado' mas que não possuem falecido sepultado (inconsistência). */
@@ -185,10 +199,13 @@ SELECT
 FROM Jazigo j
 INNER JOIN Falecido f ON j.idJazigo = f.idJazigo
 -- LEFT JOIN Falecido f ON j.idJazigo = f.idJazigo
-GROUP BY j.idJazigo, j.numero, j.tipo, j.vagas
+GROUP BY j.idJazigo, j.numero, j.tipo, j.vagas, j.idStatus
 HAVING COUNT(f.idFalecido) >= j.vagas 
 -- HAVING COUNT(f.idFalecido) < j.vagas -- vagas disponíveis
 ; -- Fim da instrução
+-- Resultado:
+/*  2	102	Individual	1	5	1
+    4	202	Gaveta Individual	1	5	1 */
 
 -- 5. Contratos antigos (anteriores a julho/2026) que ainda constam como 'Vigente' (ou status inicial) mas já foram executados
 SELECT 
@@ -201,12 +218,25 @@ FROM Contrata co
 INNER JOIN Servico s ON co.idServico = s.idServico
 INNER JOIN Execucao ex ON co.idServico = ex.idServico
 WHERE co.data_contratacao < '2026-07-01'; -- Data do último contrato registrado antes da entidade StatusOperacional ser criada.
+-- Rsultado:
+/* 1	1	Tanatopraxia e Preparação de Corpo	2026-03-10	2026-03-10
+1	2	Organização de Cerimônia de Velório	2026-03-10	2026-03-11
+2	3	Serviço de Sepultamento Standard	2026-04-02	2026-04-03
+4	3	Serviço de Sepultamento Standard	2026-06-20	2026-04-03
+2	3	Serviço de Sepultamento Standard	2026-04-02	2026-06-21
+4	3	Serviço de Sepultamento Standard	2026-06-20	2026-06-21
+3	5	Manutenção e Jardinagem Anual de Jazigo	2026-05-15	2026-05-16 */
 
--- 6. Funcionários com status estático
+-- 6. Funcionários com status estático (Desatualizado), ativos e inativos.
 SELECT 
     idFuncionario, 
-    nome, 
+    nome AS 'Nome do Funcionário', 
     ocupacao, 
     idStatus
 FROM Funcionario
-WHERE idStatus = 'Ativo' OR idStatus = 'Inativo'; -- Funcionários sem status definido
+WHERE idStatus = 'Ativo' OR idStatus = 'Inativo'
+-- WHERE idStatus = 1
+-- WHERE idStatus = 2
+; -- Fim da Inatrução
+-- Resultado:
+/* Nenhum resultado, todos os funcionários estão com status atualizado */
