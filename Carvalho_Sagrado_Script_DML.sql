@@ -276,3 +276,73 @@ INSERT INTO Funcionario (idFuncionario, cpfFuncionario, nome, telefone, ocupacao
 VALUES
     (10, '88899900011', 'Didi Diana', '11988880000', 'Secretária', 1, 1),
     (11, '99900011122', 'Abraão Pereira', '21999991111', 'Coveiro', 1, 2);
+
+/* =========================================================================
+    Cenário 10 — Auditoria e Atualização Cadastral/Operacional (8 UPDATES)
+========================================================================= */
+
+-- 1. Atualização de endereço da cliente Ana Silva (PK: idCliente = 1)
+UPDATE Cliente 
+SET endereco = 'Alameda dos Anjos, 450 - Jardins, São Paulo/SP' 
+WHERE idCliente = 1;
+
+-- 2. Atualização de telefone do cliente Carlos Eduardo Santos (PK: idCliente = 2)
+UPDATE Cliente 
+SET telefone = '11988889999' 
+WHERE idCliente = 2;
+
+-- 3. Reajuste de preço da Urna Funerária de Madeira Nobre (PK: idProduto = 1)
+UPDATE Produto 
+SET preco = 3850.00 
+WHERE idProduto = 1;
+
+-- 4. Reajuste de preço da Coroa de Flores Naturais Premium (PK: idProduto = 3)
+UPDATE Produto 
+SET preco = 490.00 
+WHERE idProduto = 3;
+
+-- 5. Aplicação de desconto promocional na compra de 2 coroas de flores (PK Composta em Compra)
+UPDATE Compra 
+SET desconto = 80.00 
+WHERE idCliente = 1 AND idProduto = 3 AND data_compra = '2026-03-10';
+
+-- 6. Atualização da nomenclatura expandida e data de manutenção do Jazigo 101 (PK: idJazigo = 1)
+UPDATE Jazigo 
+SET tipo = 'Jazigo Perpétuo Familiar Luxo - Ala Norte', 
+    data_ultima_manutencao = CURDATE() 
+WHERE idJazigo = 1;
+
+-- 7. Registro da manutenção semestral realizada no Jazigo 301 (PK: idJazigo = 5)
+UPDATE Jazigo 
+SET data_ultima_manutencao = CURDATE() 
+WHERE idJazigo = 5;
+
+-- 8. Encerramento do contrato de jardinagem anual já executado (PK Composta em Contrata -> idStatus 7 = Concluído)
+UPDATE Contrata 
+SET idStatus = 7 
+WHERE idCliente = 3 AND idServico = 5 AND data_contratacao = '2026-05-15';
+
+/* =========================================================================
+   Cenário 10 — Expurgo Seguro de Registros Inválidos e Cancelados (3 DELETES)
+========================================================================= */
+
+-- Inserção dos registros de teste/duplicados detectados na auditoria antes do expurgo
+INSERT INTO Categoria (idCategoria, nome, descricao, data_criacao)
+VALUES (99, 'Categoria Teste', 'Registro de teste criado na implantação do sistema.', '2026-02-01');
+
+INSERT INTO Cliente (idCliente, cpfCliente, nome, dataNascimento, dataInscricao, email, endereco, senha, telefone)
+VALUES (99, '99988877766', 'Ana Silva Duplicada', '1985-04-12', '2026-03-08', 'ana.duplicada@email.com', 'Rua das Flores, 123', 'hash_teste', '11900000000');
+
+-- Execução dos 3 comandos DELETE apontando para as chaves primárias auditadas:
+
+-- 1. Remoção da categoria de teste sem produtos vinculados (PK: idCategoria = 99)
+DELETE FROM Categoria 
+WHERE idCategoria = 99;
+
+-- 2. Remoção do cadastro duplicado de cliente sem dependências filhas (PK: idCliente = 99)
+DELETE FROM Cliente 
+WHERE idCliente = 99;
+
+-- 3. Remoção do contrato cancelado por erro de lançamento antes da execução (PK Composta em Contrata)
+DELETE FROM Contrata 
+WHERE idCliente = 4 AND idServico = 3 AND data_contratacao = '2026-06-20';
