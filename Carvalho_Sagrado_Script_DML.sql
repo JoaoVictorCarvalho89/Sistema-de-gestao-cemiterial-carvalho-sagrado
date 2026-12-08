@@ -281,49 +281,53 @@ VALUES
     Cenário 10 — Auditoria e Atualização Cadastral/Operacional (8 UPDATES)
 ========================================================================= */
 
--- 1. Atualização de endereço da cliente Ana Silva (PK: idCliente = 1)
-UPDATE Cliente 
-SET endereco = 'Alameda dos Anjos, 450 - Jardins, São Paulo/SP' 
-WHERE idCliente = 1;
+-- 1. Correção de telefones dos funcionário Abraão e Didi Diana
+UPDATE Funcionario 
+SET telefone = '+55(84)9420-6059' 
+WHERE idFuncionario = 8;
 
--- 2. Atualização de telefone do cliente Carlos Eduardo Santos (PK: idCliente = 2)
-UPDATE Cliente 
-SET telefone = '11988889999' 
-WHERE idCliente = 2;
+UPDATE Funcionario 
+SET telefone = '+55(84)9230-6018' 
+WHERE idFuncionario = 9;
 
--- 3. Reajuste de preço da Urna Funerária de Madeira Nobre (PK: idProduto = 1)
+-- 2. Consertando cadastro de funcionário: Abraão Pereira definindo-o como "Sepultador"
+UPDATE Funcionario 
+SET ocupacao = 'Sepultador' 
+WHERE idFuncionario = 9;
+
+-- 3. Reajuste de preço da Urna Funerária de Madeira Nobre (O preço da madeira encareceu)
 UPDATE Produto 
 SET preco = 3850.00 
 WHERE idProduto = 1;
 
--- 4. Reajuste de preço da Coroa de Flores Naturais Premium (PK: idProduto = 3)
+-- 4. Reajuste de preço da Coroa de Flores Naturais Premium (Aumento da demanda)
 UPDATE Produto 
 SET preco = 490.00 
 WHERE idProduto = 3;
 
--- 5. Aplicação de desconto promocional na compra de 2 coroas de flores (PK Composta em Compra)
-UPDATE Compra 
+-- 5. Aplicação de desconto promocional na compra de coroas de flores 
+/* UPDATE Compra 
 SET desconto = 80.00 
-WHERE idCliente = 1 AND idProduto = 3 AND data_compra = '2026-03-10';
+WHERE idProduto = 3; */
 
--- 6. Atualização da nomenclatura expandida e data de manutenção do Jazigo 101 (PK: idJazigo = 1)
-UPDATE Jazigo 
+-- 6. Atualização da nomenclatura expandida e data de manutenção do Jazigo 101
+/* UPDATE Jazigo 
 SET tipo = 'Jazigo Perpétuo Familiar Luxo - Ala Norte', 
     data_ultima_manutencao = CURDATE() 
-WHERE idJazigo = 1;
+WHERE idJazigo = 1; */
 
--- 7. Registro da manutenção semestral realizada no Jazigo 301 (PK: idJazigo = 5)
-UPDATE Jazigo 
+-- 7. Registro da manutenção semestral realizada no Jazigo 301
+/* UPDATE Jazigo 
 SET data_ultima_manutencao = CURDATE() 
-WHERE idJazigo = 5;
+WHERE idJazigo = 5; */
 
 -- 8. Encerramento do contrato de jardinagem anual já executado (PK Composta em Contrata -> idStatus 7 = Concluído)
-UPDATE Contrata 
+/* UPDATE Contrata 
 SET idStatus = 7 
-WHERE idCliente = 3 AND idServico = 5 AND data_contratacao = '2026-05-15';
+WHERE idCliente = 3 AND idServico = 5 AND data_contratacao = '2026-05-15'; */
 
 /* =========================================================================
-   Cenário 10 — Expurgo Seguro de Registros Inválidos e Cancelados (3 DELETES)
+    Cenário 10 — Expurgo Seguro de Registros Inválidos e Cancelados (3 DELETES)
 ========================================================================= */
 
 -- Inserção dos registros de teste/duplicados detectados na auditoria antes do expurgo
