@@ -181,7 +181,8 @@ VALUES
     (2, 'Ornamentação', 'Coroas de flores naturais, arranjos florais e itens de decoração para velório.', '2026-02-01'),
     (3, 'Memoriais', 'Placas comemorativas em bronze, lápides em mármore e itens de identificação permanente.', '2026-02-01'),
     (4, 'Velas e Paramentos', 'Velas votivas, castiçais e artigos religiosos para cerimônias e homenagens.', '2026-02-05'),
-    (5, 'Jardinagem e Conservação', 'Vasos, insumos e itens de manutenção estética para jazigos e túmulos.', '2026-02-05');
+    (5, 'Jardinagem e Conservação', 'Vasos, insumos e itens de manutenção estética para jazigos e túmulos.', '2026-02-05'),
+    (99, 'Teste', 'Categoria de testes', '2026-12-08'); -- Categoria de teste para validação de inserção
 
 /* =========================================================================
     Cenário 8 — Entidades como Funcionário, Jazigo e Contrato tinha colunas com valores
@@ -281,7 +282,7 @@ VALUES
     Cenário 10 — Auditoria e Atualização Cadastral/Operacional
 ========================================================================= */
 
--- 1. Correção de telefones dos funcionário Abraão e Didi Diana
+-- 1. Correção de telefones dos funcionários Didi Diana (ID 8) e Abraão Pereira (ID 9)
 UPDATE Funcionario 
 SET telefone = '+55(84)9420-6059' 
 WHERE idFuncionario = 8;
@@ -295,40 +296,35 @@ UPDATE Funcionario
 SET ocupacao = 'Sepultador' 
 WHERE idFuncionario = 9;
 
--- 3. Reajuste de preço de algum item
+-- 3. Reajuste de preço da Urna Funerária de Madeira Nobre (PK: idProduto = 1)
 UPDATE Produto 
-SET preco = -- (Preço) 
-WHERE idProduto = -- (id do produto)
-; -- Fim da instrução
+SET preco = 3850.00 -- Valor ajustável conforme tabela vigente
+WHERE idProduto = 1;
 
--- 4. Aplicação de desconto promocional na compra de algum item
+-- 4. Aplicação de desconto promocional na compra de 2 coroas de flores (PK Composta em Compra)
 UPDATE Compra 
-SET desconto = -- (Valor do desconto aplicado) 
-WHERE idProduto = -- (id do produto)
-; -- Fim da instrução
+SET desconto = 80.00 -- Valor ajustável conforme campanha promocional
+WHERE idCliente = 1 AND idProduto = 3 AND data_compra = '2026-03-10';
 
--- 5. Atualização da nomenclatura expandida
+-- 5. Atualização da nomenclatura expandida do Jazigo 101 (PK: idJazigo = 1)
 UPDATE Jazigo 
-SET tipo = -- 'Nova nomenclatura expandida'
-WHERE idJazigo = -- (id do jazigo)
-; -- Fim da instrução
+SET tipo = 'Jazigo Perpétuo Familiar Luxo - Ala Norte' 
+WHERE idJazigo = 1;
 
--- 6. Registro da manutenção realizada em um Jazigo
+-- 6. Registro da manutenção semestral realizada no Jazigo 401 (PK: idJazigo = 6)
 UPDATE Jazigo 
 SET data_ultima_manutencao = CURDATE() 
-WHERE idJazigo = -- (id do jazigo)
-; -- Fim da instrução
+WHERE idJazigo = 6;
 
--- 7. Encerramento do contrato de jardinagem anual já executado
+-- 7. Encerramento do contrato de jardinagem anual já executado (PK Composta em Contrata -> 7 = Concluído)
 UPDATE Contrata 
 SET idStatus = 7 
 WHERE idCliente = 3 AND idServico = 5 AND data_contratacao = '2026-05-15';
 
--- 8. Desativação de funcionário por invalidez ou desligamento
+-- 8. Desativação de funcionário por desligamento (PK: idFuncionario = 7 -> 2 = Inativo)
 UPDATE Funcionario
 SET idStatus = 2 
-WHERE idFuncionario = -- (id do funcionário)
-; -- Fim da instrução
+WHERE idFuncionario = 7;
 
 /* =========================================================================
     Cenário 11 — Expurgo de Registros Inválidos.
@@ -349,8 +345,3 @@ WHERE idFuncionario = 6;
 WHERE Categoria = 'Urnas' OR Categoria = 'Ornamentação' OR Categoria = 'Memoriais'; */
 
 -- O bloco de código acima foi comentado, pois seu propósito já foi cumprido e não é mais necessário.
-
--- Deletar qualquer coisa.
-DELETE FROM -- (Tabela)
-WHERE -- (Condição)
-; -- Fim da instrução

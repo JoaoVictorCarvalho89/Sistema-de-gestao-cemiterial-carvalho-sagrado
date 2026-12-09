@@ -244,3 +244,17 @@ WHERE idStatus = 'Ativo' OR idStatus = 'Inativo'
 ; -- Fim da Inatrução
 -- Resultado:
 /* Nenhum resultado, todos os funcionários estão com status atualizado */
+
+SELECT
+    idCategoria,
+    nome AS 'Nome da Categoria',
+    descricao AS 'Descrição da Categoria'
+FROM Categoria
+; -- Fim da instrução
+-- Resultado:
+/*  1	Urnas	Urnas funerárias em madeiras nobres, ecológicas e modelos especiais.
+    2	Ornamentação	Coroas de flores naturais, arranjos florais e itens de decoração para velório.
+    3	Memoriais	Placas comemorativas em bronze, lápides em mármore e itens de identificação permanente.
+    4	Velas e Paramentos	Velas votivas, castiçais e artigos religiosos para cerimônias e homenagens.
+    5	Jardinagem e Conservação	Vasos, insumos e itens de manutenção estética para jazigos e túmulos.
+    99	Teste	Categoria de testes */
