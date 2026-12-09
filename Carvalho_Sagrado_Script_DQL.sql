@@ -149,7 +149,7 @@ SELECT idProduto, nome, preco FROM Produto
 WHERE idProduto IN (1, 4);
 -- Resultado:
 /*  1	Urna Funerária de Madeira Nobre (Carvalho)	3500.00
-    3	Coroa de Flores Naturais Premium	450.00 */
+    4	Placa Memorial em Bronze Personalizada	850.00 */
 
 -- 2. Rotina de vistoria e manutenção de Jazigos
 SELECT 
@@ -238,11 +238,19 @@ SELECT
     ocupacao, 
     idStatus
 FROM Funcionario
--WHERE idStatus IN (1, 2); -- Status 1 = Ativo, Status 2 = Inativo
+WHERE idStatus IN (1, 2); -- Status 1 = Ativo, Status 2 = Inativo
 -- WHERE idStatus = 'Ativo' OR idStatus = 'Inativo' -- Modelo antigo
-; -- Fim da Inatrução
+; -- Fim da Instrução
 -- Resultado:
-/* Nenhum resultado, todos os funcionários estão com status atualizado */
+/*  1	Carlos Alberto Ramos	Sepultador	1
+    2	Beatriz Souza Cruz	Atendente Comercial	1
+    3	João Paulo Ferreira	Tanatopractor	1
+    4	Luciana Maria Mendonça	Gerente Operacional	1
+    5	Ricardo Augusto Lima	Jardineiro	1
+    6	Mariana Costa Nogueira	Atendente Comercial	1
+    7	Fernando Henrique Alves	Sepultador	2
+    8	Didi Diana	Secretária	1
+    9	Abraão Pereira	Sepultador	1 */
 
 SELECT
     idCategoria,
@@ -257,3 +265,12 @@ FROM Categoria
     4	Velas e Paramentos	Velas votivas, castiçais e artigos religiosos para cerimônias e homenagens.
     5	Jardinagem e Conservação	Vasos, insumos e itens de manutenção estética para jazigos e túmulos.
     99	Teste	Categoria de testes */
+
+-- Verificando categoria Teste para exclusão
+SELECT 
+    idCategoria,
+    nome AS 'Nome da Categoria'
+FROM Categoria
+WHERE idCategoria = 99; -- Categoria de teste
+-- Resultado:
+/*  99	Teste*/
