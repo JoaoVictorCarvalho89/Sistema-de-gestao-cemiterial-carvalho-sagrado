@@ -65,6 +65,107 @@ O **CLIENTE** pode comprar **PRODUTOS** do cemitério (organizados por **CATEGOR
 
 ## 4. Diagrama Entidade e Relacionamento (DER)
 
-*(Substitua a imagem abaixo pela versão atualizada do DER contendo as entidades `Categoria` e `StatusOperacional`)*
+erDiagram
+    UNIDADE_REGIONAL {
+        int idUnidadeRegional PK
+        string nome
+        string endereco
+        string telefone
+    }
 
-<img width="502" height="447" alt="Diagrama Entidade-Relacionamento Atualizado" src="https://github.com/user-attachments/assets/0534b2c5-f4ae-42ac-bb8e-e4605e1511f9" />
+    STATUS_OPERACIONAL {
+        int idStatusOperacional PK
+        string nome
+        string descricao
+        date data_criacao
+    }
+
+    FUNCIONARIO {
+        int idFuncionario PK
+        string cpfFuncionario UK
+        string nome
+        string telefone
+        string ocupacao
+    }
+
+    JAZIGO {
+        int idJazigo PK
+        int numero
+        string tipo
+        int vagas
+        date data_ultima_manutencao
+    }
+
+    CLIENTE {
+        int idCliente PK
+        string cpfCliente UK
+        string nome
+        date dataNascimento
+        date dataInscricao
+        string email UK
+        string endereco
+        string senha
+        string telefone
+    }
+
+    FALECIDO {
+        int idFalecido PK
+        string certObito UK
+        string nome
+        date dataNascimento
+        string cpf UK
+    }
+
+    CATEGORIA {
+        int idCategoria PK
+        string nome UK
+        string descricao
+        date data_criacao
+    }
+
+    PRODUTO {
+        int idProduto PK
+        string nome
+        decimal preco
+    }
+
+    SERVICO {
+        int idServico PK
+        string nome
+        string descricao
+        decimal preco
+    }
+
+    COMPRA {
+        date data_compra PK
+        int quantidade
+        decimal desconto
+    }
+
+    CONTRATA {
+        date data_contratacao PK
+        decimal desconto
+    }
+
+    EXECUCAO {
+        date data_execucao PK
+        time duracao
+    }
+
+    UNIDADE_REGIONAL ||--o{ FUNCIONARIO : "aloca"
+    UNIDADE_REGIONAL ||--o{ JAZIGO : "possui"
+    STATUS_OPERACIONAL ||--o{ FUNCIONARIO : "define_status"
+    STATUS_OPERACIONAL ||--o{ JAZIGO : "define_status"
+    STATUS_OPERACIONAL ||--o{ CONTRATA : "define_status"
+    CLIENTE ||--o{ FALECIDO : "responsavel_por"
+    JAZIGO ||--o{ FALECIDO : "acomoda"
+    CATEGORIA ||--o{ PRODUTO : "classifica"
+
+    CLIENTE ||--o{ COMPRA : "realiza"
+    PRODUTO ||--o{ COMPRA : "adquirido_em"
+
+    CLIENTE ||--o{ CONTRATA : "solicita"
+    SERVICO ||--o{ CONTRATA : "contratado_em"
+
+    FUNCIONARIO ||--o{ EXECUCAO : "executa"
+    SERVICO ||--o{ EXECUCAO : "realizado_em"
