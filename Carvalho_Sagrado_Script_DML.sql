@@ -331,7 +331,7 @@ WHERE idFuncionario = -- (id do funcionário)
 ; -- Fim da instrução
 
 /* =========================================================================
-    INVESTIGAÇÃO PARA EXPURGO (DELETES).
+    Cenário 11 — Expurgo de Registros Inválidos.
 ========================================================================= */
 
 -- 1. Remoção da categoria de teste sem produtos vinculados
