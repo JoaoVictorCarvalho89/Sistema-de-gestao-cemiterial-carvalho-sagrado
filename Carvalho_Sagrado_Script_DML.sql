@@ -99,13 +99,18 @@ VALUES
     (4, '45678901234', 'Roberto Souza', '1978-01-30', '2026-06-18', 'roberto.souza@email.com', 'Rua Bahia, 500 - Belo Horizonte/MG', 'hash_senha_abc', '31999998888'), -- Em 18/06/2026, Roberto Souza se inscreveu.
     (5, '56789012345', 'Fernanda Lima', '2001-06-18', '2026-07-05', 'fernanda.lima@email.com', 'Av. das Américas, 250 - Rio de Janeiro/RJ', 'hash_senha_def', '21977776666'); -- Em 05/07/2026, Fernanda Lima se inscreveu.
 
-INSERT INTO Falecido (idFalecido, certObito, nome, dataNascimento, cpf, idCliente, idJazigo)
+/* O Insert abaixo está comentado, não obsolecência, mas porque devido às modificações 
+na tabela Jazigo, ao rodar este insert, ele retornará um erro, e eu pretendo deixar este
+insert para obedecer à ordem dos cenários. Vou colocá-lo entre os últimos inserts para que. */
+
+/* INSERT INTO Falecido (idFalecido, certObito, nome, dataNascimento, cpf, idCliente, idJazigo)
 VALUES
     (1, 'OB123456789-01', 'António da Silva', '1942-03-15', '11100099988', 1, 2),       -- Ocupou o jazigo individual 2
     (2, 'OB987654321-02', 'Maria Francisca Santos', '1938-11-20', '22200099977', 2, 1), -- Ocupou 1 das 4 vagas do jazigo familiar 1
     (3, 'OB456789123-03', 'José Manuel Oliveira', '1950-07-10', '33300099966', 3, 3),   -- Ocupou 1 das 3 vagas do jazigo familiar 3
     (4, 'OB789123456-04', 'Helena Maria Souza', '1965-01-25', '44400099955', 4, 4),     -- Ocupou o jazigo individual 4
     (5, 'OB321654987-05', 'Gabriel Ferreira Lima', '1998-09-05', '55500099944', 5, 5);  -- Ocupou 1 das 6 vagas do jazigo familiar 5
+ */
 
 /* =========================================================================
     Cenário 4 — Contratação de Serviços e Aquisição de Produtos Funerários:
@@ -219,6 +224,14 @@ VALUES
     (4, '44455566677', 'Luciana Maria Mendonça', '21944445555', 'Gerente Operacional', 1, 2),
     (5, '55566677788', 'Ricardo Augusto Lima', '31955556666', 'Jardineiro', 1, 3);
 
+INSERT INTO Falecido (idFalecido, certObito, nome, dataNascimento, cpf, idCliente, idJazigo)
+VALUES
+    (1, 'OB123456789-01', 'António da Silva', '1942-03-15', '11100099988', 1, 2),       -- Ocupou o jazigo individual 2
+    (2, 'OB987654321-02', 'Maria Francisca Santos', '1938-11-20', '22200099977', 2, 1), -- Ocupou 1 das 4 vagas do jazigo familiar 1
+    (3, 'OB456789123-03', 'José Manuel Oliveira', '1950-07-10', '33300099966', 3, 3),   -- Ocupou 1 das 3 vagas do jazigo familiar 3
+    (4, 'OB789123456-04', 'Helena Maria Souza', '1965-01-25', '44400099955', 4, 4),     -- Ocupou o jazigo individual 4
+    (5, 'OB321654987-05', 'Gabriel Ferreira Lima', '1998-09-05', '55500099944', 5, 5);  -- Ocupou 1 das 6 vagas do jazigo familiar 5
+    
 INSERT INTO Produto (idProduto, nome, preco, idCategoria)
 VALUES
     (1, 'Urna Funerária de Madeira Nobre (Carvalho)', 3500.00, 1), -- Categoria: Urnas

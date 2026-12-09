@@ -222,7 +222,7 @@ FROM Contrata co
 INNER JOIN Servico s ON co.idServico = s.idServico
 INNER JOIN Execucao ex ON co.idServico = ex.idServico
 WHERE co.data_contratacao < '2026-07-01'; -- Data do último contrato registrado antes da entidade StatusOperacional ser criada.
--- Rsultado:
+-- Resultado:
 /* 1	1	Tanatopraxia e Preparação de Corpo	2026-03-10	2026-03-10
 1	2	Organização de Cerimônia de Velório	2026-03-10	2026-03-11
 2	3	Serviço de Sepultamento Standard	2026-04-02	2026-04-03
@@ -319,7 +319,7 @@ FROM Funcionario f LEFT JOIN Execucao ex ON f.idFuncionario = ex.idFuncionario L
 -- ETAPA 3: RELATÓRIOS GERENCIAIS E ANÁLISE CRUZADAS
 -- =========================================================================
 
-/* 3.1. Produtos mais vendidos e faturamento líquido.
+/* 3.1. Relatório de Cruzamento Completo (INNER JOIN + ORDER BY):
 Pergunta de negócio: Quais produtos foram adquiridos pelos clientes, suas categorias,
 quantidades, descontos aplicados e o valor 
 líquido final, ordenados da compra mais recente para a mais antiga e do 
@@ -339,17 +339,17 @@ INNER JOIN Compra co ON c.idCliente = co.idCliente
 INNER JOIN Produto p ON co.idProduto = p.idProduto
 INNER JOIN Categoria cat ON p.idCategoria = cat.idCategoria
 ORDER BY co.data_compra DESC, ((p.preco * co.quantidade) - co.desconto) DESC;
--- Resultado encontrado:
-/*  4	Roberto Souza	Urnas	Urna Funerária de Madeira Nobre (Carvalho)	1	3500.00	200.00	3300.00	2026-12-07
+-- Resultado:
+/*  4	Roberto Souza	Urnas	Urna Funerária de Madeira Nobre (Carvalho)	1	3850.00	200.00	3650.00	2026-12-07
     3	Mariana Oliveira	Ornamentação	Coroa de Flores Naturais Premium	2	450.00	0.00	900.00	2026-12-05
     2	Carlos Eduardo Santos	Memoriais	Placa Memorial em Bronze Personalizada	1	850.00	50.00	800.00	2026-12-03
     4	Roberto Souza	Memoriais	Lápide em Mármore Polido	1	1800.00	0.00	1800.00	2026-06-25
     3	Mariana Oliveira	Memoriais	Placa Memorial em Bronze Personalizada	1	850.00	0.00	850.00	2026-05-20
     2	Carlos Eduardo Santos	Urnas	Urna Funerária Ecológica Biodegradável	1	2200.00	0.00	2200.00	2026-04-02
-    1	Ana Silva	Urnas	Urna Funerária de Madeira Nobre (Carvalho)	1	3500.00	0.00	3500.00	2026-03-10 
-    1	Ana Silva	Ornamentação	Coroa de Flores Naturais Premium	2	450.00*/
+    1	Ana Silva	Urnas	Urna Funerária de Madeira Nobre (Carvalho)	1	3850.00	0.00	3850.00	2026-03-10
+    1	Ana Silva	Ornamentação	Coroa de Flores Naturais Premium	2	450.00	80.00	820.00	2026-03-10*/
 
-/* 3.2. Promoções e Descontos para clientes que não realizaram nenhuma compra ou contrato.
+/* 3.2. Relatório de Ociosidade ou Pendências (LEFT JOIN + WHERE ... IS NULL):
 Pergunta de negócio: Quais clientes cadastrados no sistema ainda não 
 contrataram nenhum serviço cemiterial nem realizaram nenhuma compra na loja, 
 ordenados por ordem alfabética? */
@@ -364,10 +364,10 @@ LEFT JOIN Contrata co ON c.idCliente = co.idCliente
 LEFT JOIN Compra cp ON c.idCliente = cp.idCliente
 WHERE co.idCliente IS NULL AND cp.idCliente IS NULL
 ORDER BY c.nome ASC;
--- Resultado encontrado:
+-- Resultado:
 /* 5	Fernanda Lima	fernanda.lima@email.com	21977776666	2026-07-05 */
 
-/* 3.3. Verificando demanda para reajuste de preços.
+/* 3.3. Relatório de Indicadores e Agrupamento (INNER JOIN + GROUP BY + Funções de Agregação):
 Pergunta de negócio: Qual é o desempenho financeiro e o volume de vendas 
 por categoria de produto, exibindo a quantidade de pedidos realizados, o 
 total de itens vendidos, o ticket médio líquido e o faturamento total 
@@ -386,7 +386,7 @@ INNER JOIN Compra co ON p.idProduto = co.idProduto
 GROUP BY cat.idCategoria, cat.nome
 ORDER BY SUM((p.preco * co.quantidade) - co.desconto) DESC;
 
--- Resultado encontrado:
-/*  1	Urnas	3	3	3000.00	9000.00
+-- Resultado:
+/*  1	Urnas	3	3	3233.33	9700.00
     3	Memoriais	3	3	1150.00	3450.00
-    2	Ornamentação	2	4	900.00	1800.00 */
+    2	Ornamentação	2	4	860.00	1720.00*/
