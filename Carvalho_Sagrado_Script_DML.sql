@@ -278,7 +278,7 @@ VALUES
     (9, '99900011122', 'Abraão Pereira', '21999991111', 'Coveiro', 1, 2);
 
 /* =========================================================================
-    Cenário 10 — Auditoria e Atualização Cadastral/Operacional (8 UPDATES)
+    Cenário 10 — Auditoria e Atualização Cadastral/Operacional
 ========================================================================= */
 
 -- 1. Correção de telefones dos funcionário Abraão e Didi Diana
@@ -331,14 +331,16 @@ WHERE idFuncionario = -- (id do funcionário)
 ; -- Fim da instrução
 
 /* =========================================================================
-    Cenário 10 — Expurgo Seguro de Registros Inválidos e Cancelados (3 DELETES)
+    INVESTIGAÇÃO PARA EXPURGO (DELETES).
 ========================================================================= */
 
 -- 1. Remoção da categoria de teste sem produtos vinculados
 DELETE FROM Categoria 
 WHERE idCategoria = 99;
 
--- 2. Deletando funcionário demitido por justa causa
+-- 2. Deletando funcionário demitido por justa causa 
+DELETE FROM Execucao
+WHERE idFuncionario = 6; -- Caso haja registros de execução vinculados ao funcionário, eles devem ser removidos antes de deletar o funcionário.
 DELETE FROM Funcionario
 WHERE idFuncionario = 6;
 

@@ -70,6 +70,7 @@ SELECT idCliente AS 'Código do Cliente', idProduto AS 'Código do Produto', dat
 SELECT * FROM StatusOperacional;
 SELECT nome FROM StatusOperacional;
 SELECT idStatus AS 'Código do Status', nome AS 'Nome do Status' FROM StatusOperacional;
+
 -- -------------------------------------------------------------------------
 -- CONSULTA 3: Cruzamento de Dados (INNER JOIN e LEFT JOIN)
 -- -------------------------------------------------------------------------
@@ -140,7 +141,7 @@ FROM Funcionario f INNER JOIN UnidadeRegional u ON f.idUnidadeRegional = u.idUni
 ; -- fim da instrução
 
 -- =========================================================================
--- SANEAMENTO (UPDATES) Seguidos dos resultados das consultas
+--  INVESTIGAÇÃO PARA SANEAMENTO (UPDATES)
 -- =========================================================================
 
 -- 1. Monitorar preços dos Produtos para revisão
