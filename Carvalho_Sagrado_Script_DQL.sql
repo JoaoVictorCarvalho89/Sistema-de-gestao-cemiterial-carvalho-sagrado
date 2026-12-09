@@ -66,6 +66,10 @@ SELECT * FROM Compra;
 SELECT data_compra FROM Compra; 
 SELECT idCliente AS 'Código do Cliente', idProduto AS 'Código do Produto', data_compra AS 'Data da Compra' FROM Compra;
 
+--CONSULTA 12: listar todos os status operacionais cadastrados
+SELECT * FROM StatusOperacional;
+SELECT nome FROM StatusOperacional;
+SELECT idStatus AS 'Código do Status', nome AS 'Nome do Status' FROM StatusOperacional;
 -- -------------------------------------------------------------------------
 -- CONSULTA 3: Cruzamento de Dados (INNER JOIN e LEFT JOIN)
 -- -------------------------------------------------------------------------
@@ -156,7 +160,6 @@ SELECT
     DATEDIFF(CURDATE(), data_ultima_manutencao) AS dias_sem_manutencao
 FROM Jazigo
 WHERE data_ultima_manutencao <= DATE_SUB(CURDATE(), INTERVAL 180 DAY);
-
 -- Resultado:
 /*  6	401	Jazigo Perpétuo Familiar Luxo - Ala Sul	3	2026-03-15	268
     8	501	Jardim Familiar	5	2026-04-10	242 */

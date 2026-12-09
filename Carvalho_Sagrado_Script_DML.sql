@@ -295,58 +295,53 @@ UPDATE Funcionario
 SET ocupacao = 'Sepultador' 
 WHERE idFuncionario = 9;
 
--- 3. Reajuste de preço da Urna Funerária de Madeira Nobre (O preço da madeira encareceu)
+-- 3. Reajuste de preço de algum item
 UPDATE Produto 
-SET preco = 3850.00 
-WHERE idProduto = 1;
+SET preco = -- (Preço) 
+WHERE idProduto = -- (id do produto)
+; -- Fim da instrução
 
--- 4. Reajuste de preço da Coroa de Flores Naturais Premium (Aumento da demanda)
-UPDATE Produto 
-SET preco = 490.00 
-WHERE idProduto = 3;
+-- 4. Aplicação de desconto promocional na compra de algum item
+UPDATE Compra 
+SET desconto = -- (Valor do desconto aplicado) 
+WHERE idProduto = -- (id do produto)
+; -- Fim da instrução
 
--- 5. Aplicação de desconto promocional na compra de coroas de flores 
-/* UPDATE Compra 
-SET desconto = 80.00 
-WHERE idProduto = 3; */
+-- 5. Atualização da nomenclatura expandida
+UPDATE Jazigo 
+SET tipo = -- 'Nova nomenclatura expandida'
+WHERE idJazigo = -- (id do jazigo)
+; -- Fim da instrução
 
--- 6. Atualização da nomenclatura expandida e data de manutenção do Jazigo 101
-/* UPDATE Jazigo 
-SET tipo = 'Jazigo Perpétuo Familiar Luxo - Ala Norte', 
-    data_ultima_manutencao = CURDATE() 
-WHERE idJazigo = 1; */
-
--- 7. Registro da manutenção semestral realizada no Jazigo 301
-/* UPDATE Jazigo 
+-- 6. Registro da manutenção realizada em um Jazigo
+UPDATE Jazigo 
 SET data_ultima_manutencao = CURDATE() 
-WHERE idJazigo = 5; */
+WHERE idJazigo = -- (id do jazigo)
+; -- Fim da instrução
 
--- 8. Encerramento do contrato de jardinagem anual já executado (PK Composta em Contrata -> idStatus 7 = Concluído)
-/* UPDATE Contrata 
+-- 7. Encerramento do contrato de jardinagem anual já executado
+UPDATE Contrata 
 SET idStatus = 7 
-WHERE idCliente = 3 AND idServico = 5 AND data_contratacao = '2026-05-15'; */
+WHERE idCliente = 3 AND idServico = 5 AND data_contratacao = '2026-05-15';
+
+-- 8. Desativação de funcionário por invalidez ou desligamento
+UPDATE Funcionario
+SET idStatus = 2 
+WHERE idFuncionario = -- (id do funcionário)
+; -- Fim da instrução
 
 /* =========================================================================
     Cenário 10 — Expurgo Seguro de Registros Inválidos e Cancelados (3 DELETES)
 ========================================================================= */
 
--- Inserção dos registros de teste/duplicados detectados na auditoria antes do expurgo
-INSERT INTO Categoria (idCategoria, nome, descricao, data_criacao)
-VALUES (99, 'Categoria Teste', 'Registro de teste criado na implantação do sistema.', '2026-02-01');
-
-INSERT INTO Cliente (idCliente, cpfCliente, nome, dataNascimento, dataInscricao, email, endereco, senha, telefone)
-VALUES (99, '99988877766', 'Ana Silva Duplicada', '1985-04-12', '2026-03-08', 'ana.duplicada@email.com', 'Rua das Flores, 123', 'hash_teste', '11900000000');
-
--- Execução dos 3 comandos DELETE apontando para as chaves primárias auditadas:
-
--- 1. Remoção da categoria de teste sem produtos vinculados (PK: idCategoria = 99)
+-- 1. Remoção da categoria de teste sem produtos vinculados
 DELETE FROM Categoria 
 WHERE idCategoria = 99;
 
--- 2. Remoção do cadastro duplicado de cliente sem dependências filhas (PK: idCliente = 99)
-DELETE FROM Cliente 
-WHERE idCliente = 99;
+-- 2. Deletando funcionário demitido por justa causa
+DELETE FROM Funcionario
+WHERE idFuncionario = 6;
 
--- 3. Remoção do contrato cancelado por erro de lançamento antes da execução (PK Composta em Contrata)
-DELETE FROM Contrata 
-WHERE idCliente = 4 AND idServico = 3 AND data_contratacao = '2026-06-20';
+-- 3. Removendo produtos com categorias obsoletas (estáticas)
+DELETE FROM Produto 
+WHERE Categoria = 'Urnas' OR Categoria = 'Ornamentação' OR Categoria = 'Memoriais'';
