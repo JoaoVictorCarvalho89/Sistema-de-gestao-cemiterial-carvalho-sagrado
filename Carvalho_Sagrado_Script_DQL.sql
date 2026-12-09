@@ -266,6 +266,10 @@ FROM Categoria
     5	Jardinagem e Conservação	Vasos, insumos e itens de manutenção estética para jazigos e túmulos.
     99	Teste	Categoria de testes */
 
+-- =========================================================================
+--  INVESTIGAÇÃO PARA EXPURGO (DELETES)
+-- =========================================================================
+
 -- Verificando categoria Teste para exclusão
 SELECT 
     idCategoria,
@@ -274,3 +278,40 @@ FROM Categoria
 WHERE idCategoria = 99; -- Categoria de teste
 -- Resultado:
 /*  99	Teste*/
+
+SELECT 
+    idFuncionario,
+    nome AS 'Nome do Funcionário'
+FROM Funcionario
+WHERE idFuncionario > 0; -- Verificando todos os funcionários cadastrados 
+-- Resultado:
+/*  1	Carlos Alberto Ramos
+    2	Beatriz Souza Cruz
+    3	João Paulo Ferreira
+    4	Luciana Maria Mendonça
+    5	Ricardo Augusto Lima
+    7	Fernando Henrique Alves
+    8	Didi Diana
+    9	Abraão Pereira */
+
+-- Verificando funcionários com registros de execução de serviços pendentes de exclusão.
+SELECT 
+    f.idFuncionario AS 'Código do Funcionario',
+    f.nome AS 'Nome do Funcionário',
+    s.idServico AS 'Código do Serviço',
+    s.nome AS 'Nome do Serviço'
+FROM Funcionario f LEFT JOIN Execucao ex ON f.idFuncionario = ex.idFuncionario LEFT JOIN Servico s ON ex.idServico = s.idServico
+-- WHERE idFuncionario > 0 AND idServico IS NUL -- Verificando todos os funcionários cadastrados sem registros de execução de serviços
+; -- fim da instrução
+-- Resultado:
+/*  1	Carlos Alberto Ramos	3	Serviço de Sepultamento Standard
+    1	Carlos Alberto Ramos	3	Serviço de Sepultamento Standard
+    2	Beatriz Souza Cruz	    6	Memorial Interativo EternumAI (Assinatura Mensal)
+    3	João Paulo Ferreira	    1	Tanatopraxia e Preparação de Corpo
+    4	Luciana Maria Mendonça	2	Organização de Cerimônia de Velório
+    5	Ricardo Augusto Lima	5	Manutenção e Jardinagem Anual de Jazigo
+    6   Mariana Costa Nogueira (NULL) (NULL)
+    7	Fernando Henrique Alves(NULL) (NULL)
+    8	Didi Diana		       (NULL) (NULL)
+    9	Abraão Pereira		   (NULL) (NULL)*/
+
