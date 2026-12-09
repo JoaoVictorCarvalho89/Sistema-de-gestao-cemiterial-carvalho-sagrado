@@ -101,7 +101,7 @@ VALUES
 
 /* O Insert abaixo está comentado, não obsolecência, mas porque devido às modificações 
 na tabela Jazigo, ao rodar este insert, ele retornará um erro, e eu pretendo deixar este
-insert para obedecer à ordem dos cenários. Vou colocá-lo entre os últimos inserts para que. */
+insert para obedecer à ordem dos cenários. Vou colocá-lo entre os últimos inserts. */
 
 /* INSERT INTO Falecido (idFalecido, certObito, nome, dataNascimento, cpf, idCliente, idJazigo)
 VALUES
@@ -128,13 +128,16 @@ VALUES
     (3, 5, '2026-05-15', 0.00),   -- Mariana contratou Jardinagem Anual
     (4, 3, '2026-06-20', 0.00);   -- Roberto contratou Sepultamento Standard */
 
-INSERT INTO Compra (idCliente, idProduto, data_compra, quantidade)
+/* O Insert abaixo está comentado, não obsolecência, mas porque devido às modificações 
+na tabela Produto, ao rodar este insert, ele retornará um erro, e eu pretendo deixar este
+insert para obedecer à ordem dos cenários. Vou colocá-lo entre os últimos inserts. */
+/* INSERT INTO Compra (idCliente, idProduto, data_compra, quantidade)
 VALUES
     (1, 1, '2026-03-10', 1), -- Ana comprou 1 Urna de Carvalho
     (1, 3, '2026-03-10', 2), -- Ana comprou 2 Coroas de Flores
     (2, 2, '2026-04-02', 1), -- Carlos Eduardo comprou 1 Urna Ecológica
     (3, 4, '2026-05-20', 1), -- Mariana comprou 1 Placa Memorial em Bronze
-    (4, 5, '2026-06-25', 1); -- Roberto comprou 1 Lápide em Mármore
+    (4, 5, '2026-06-25', 1); -- Roberto comprou 1 Lápide em Mármore */
 
 /* =========================================================================
     Cenário 5 — Execução Operacional dos Serviços Contratados:
@@ -143,13 +146,16 @@ VALUES
     de cada atendimento operacional.
 ========================================================================= */
 
-INSERT INTO Execucao (idFuncionario, idServico, data_execucao, duracao)
+/* O Insert abaixo está comentado, não obsolecência, mas porque devido às modificações 
+na tabela Produto, ao rodar este insert, ele retornará um erro, e eu pretendo deixar este
+insert para obedecer à ordem dos cenários. Vou colocá-lo entre os últimos inserts. */
+/* INSERT INTO Execucao (idFuncionario, idServico, data_execucao, duracao)
 VALUES
     (3, 1, '2026-03-10', '02:00:00'), -- João Paulo (Tanatopractor) realizou Tanatopraxia
     (4, 2, '2026-03-11', '04:00:00'), -- Luciana (Gerente) coordenou Cerimônia de Velório
     (1, 3, '2026-04-03', '01:30:00'), -- Carlos (Sepultador) realizou Sepultamento Standard
     (5, 5, '2026-05-16', '03:00:00'), -- Ricardo (Jardineiro) realizou Jardinagem Anual
-    (1, 3, '2026-06-21', '01:45:00'); -- Carlos (Sepultador) realizou segundo Sepultamento Standard
+    (1, 3, '2026-06-21', '01:45:00'); -- Carlos (Sepultador) realizou segundo Sepultamento Standard */
 
 /* =========================================================================
     Cenário 6 — Inovação Digital e Memorial Interativo com Inteligência Artificial:
@@ -170,9 +176,10 @@ VALUES
     (1, 6, '2026-07-15', 0.00); -- Ana Silva (cliente do plano premium) contratou o chatbot memorial por R$ 100,00/mês
  */
 
-INSERT INTO Execucao (idFuncionario, idServico, data_execucao, duracao)
+-- Insert indexado em baixo
+/* INSERT INTO Execucao (idFuncionario, idServico, data_execucao, duracao)
 VALUES
-    (2, 6, '2026-07-16', '01:00:00'); -- Beatriz (Atendente Comercial) realizou a ativação e integração web do perfil na plataforma EternumAI
+    (2, 6, '2026-07-16', '01:00:00'); -- Beatriz (Atendente Comercial) realizou a ativação e integração web do perfil na plataforma EternumAI */
 
 /* =========================================================================
     Cenário 7 — Para gerenciar melhor as categorias de produtos visando possíveis
@@ -224,6 +231,18 @@ VALUES
     (4, '44455566677', 'Luciana Maria Mendonça', '21944445555', 'Gerente Operacional', 1, 2),
     (5, '55566677788', 'Ricardo Augusto Lima', '31955556666', 'Jardineiro', 1, 3);
 
+INSERT INTO Execucao (idFuncionario, idServico, data_execucao, duracao)
+VALUES
+    (3, 1, '2026-03-10', '02:00:00'), -- João Paulo (Tanatopractor) realizou Tanatopraxia
+    (4, 2, '2026-03-11', '04:00:00'), -- Luciana (Gerente) coordenou Cerimônia de Velório
+    (1, 3, '2026-04-03', '01:30:00'), -- Carlos (Sepultador) realizou Sepultamento Standard
+    (5, 5, '2026-05-16', '03:00:00'), -- Ricardo (Jardineiro) realizou Jardinagem Anual
+    (1, 3, '2026-06-21', '01:45:00'); -- Carlos (Sepultador) realizou segundo Sepultamento Standard
+
+INSERT INTO Execucao (idFuncionario, idServico, data_execucao, duracao)
+VALUES
+    (2, 6, '2026-07-16', '01:00:00'); -- Beatriz (Atendente Comercial) realizou a ativação e integração web do perfil na plataforma EternumAI
+
 INSERT INTO Falecido (idFalecido, certObito, nome, dataNascimento, cpf, idCliente, idJazigo)
 VALUES
     (1, 'OB123456789-01', 'António da Silva', '1942-03-15', '11100099988', 1, 2),       -- Ocupou o jazigo individual 2
@@ -231,7 +250,7 @@ VALUES
     (3, 'OB456789123-03', 'José Manuel Oliveira', '1950-07-10', '33300099966', 3, 3),   -- Ocupou 1 das 3 vagas do jazigo familiar 3
     (4, 'OB789123456-04', 'Helena Maria Souza', '1965-01-25', '44400099955', 4, 4),     -- Ocupou o jazigo individual 4
     (5, 'OB321654987-05', 'Gabriel Ferreira Lima', '1998-09-05', '55500099944', 5, 5);  -- Ocupou 1 das 6 vagas do jazigo familiar 5
-    
+
 INSERT INTO Produto (idProduto, nome, preco, idCategoria)
 VALUES
     (1, 'Urna Funerária de Madeira Nobre (Carvalho)', 3500.00, 1), -- Categoria: Urnas
@@ -239,6 +258,14 @@ VALUES
     (3, 'Coroa de Flores Naturais Premium', 450.00, 2),            -- Categoria: Ornamentação
     (4, 'Placa Memorial em Bronze Personalizada', 850.00, 3),     -- Categoria: Memoriais
     (5, 'Lápide em Mármore Polido', 1800.00, 3);                  -- Categoria: Memoriais
+
+INSERT INTO Compra (idCliente, idProduto, data_compra, quantidade)
+VALUES
+    (1, 1, '2026-03-10', 1), -- Ana comprou 1 Urna de Carvalho
+    (1, 3, '2026-03-10', 2), -- Ana comprou 2 Coroas de Flores
+    (2, 2, '2026-04-02', 1), -- Carlos Eduardo comprou 1 Urna Ecológica
+    (3, 4, '2026-05-20', 1), -- Mariana comprou 1 Placa Memorial em Bronze
+    (4, 5, '2026-06-25', 1); -- Roberto comprou 1 Lápide em Mármore
 
 -- Cenário 4 (Contratos de serviços realizados)
 INSERT INTO Contrata (idCliente, idServico, data_contratacao, desconto, idStatus)
