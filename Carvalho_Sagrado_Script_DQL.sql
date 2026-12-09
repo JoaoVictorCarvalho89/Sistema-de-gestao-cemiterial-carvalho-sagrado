@@ -315,3 +315,78 @@ FROM Funcionario f LEFT JOIN Execucao ex ON f.idFuncionario = ex.idFuncionario L
     8	Didi Diana		       (NULL) (NULL)
     9	Abraão Pereira		   (NULL) (NULL)*/
 
+-- =========================================================================
+-- ETAPA 3: RELATÓRIOS GERENCIAIS E ANÁLISE CRUZADAS
+-- =========================================================================
+
+/* 3.1. Produtos mais vendidos e faturamento líquido.
+Pergunta de negócio: Quais produtos foram adquiridos pelos clientes, suas categorias,
+quantidades, descontos aplicados e o valor 
+líquido final, ordenados da compra mais recente para a mais antiga e do 
+maior para o menor faturamento líquido? */
+SELECT 
+    c.idCliente AS 'Código do Cliente',
+    c.nome AS 'Nome do Cliente',
+    cat.nome AS 'Categoria do Produto',
+    p.nome AS 'Produto Adquirido',
+    co.quantidade AS 'Quantidade',
+    p.preco AS 'Preço Unitário (R$)',
+    co.desconto AS 'Desconto (R$)',
+    ((p.preco * co.quantidade) - co.desconto) AS 'Valor Líquido (R$)',
+    co.data_compra AS 'Data da Compra'
+FROM Cliente c
+INNER JOIN Compra co ON c.idCliente = co.idCliente
+INNER JOIN Produto p ON co.idProduto = p.idProduto
+INNER JOIN Categoria cat ON p.idCategoria = cat.idCategoria
+ORDER BY co.data_compra DESC, ((p.preco * co.quantidade) - co.desconto) DESC;
+-- Resultado encontrado:
+/*  4	Roberto Souza	Urnas	Urna Funerária de Madeira Nobre (Carvalho)	1	3500.00	200.00	3300.00	2026-12-07
+    3	Mariana Oliveira	Ornamentação	Coroa de Flores Naturais Premium	2	450.00	0.00	900.00	2026-12-05
+    2	Carlos Eduardo Santos	Memoriais	Placa Memorial em Bronze Personalizada	1	850.00	50.00	800.00	2026-12-03
+    4	Roberto Souza	Memoriais	Lápide em Mármore Polido	1	1800.00	0.00	1800.00	2026-06-25
+    3	Mariana Oliveira	Memoriais	Placa Memorial em Bronze Personalizada	1	850.00	0.00	850.00	2026-05-20
+    2	Carlos Eduardo Santos	Urnas	Urna Funerária Ecológica Biodegradável	1	2200.00	0.00	2200.00	2026-04-02
+    1	Ana Silva	Urnas	Urna Funerária de Madeira Nobre (Carvalho)	1	3500.00	0.00	3500.00	2026-03-10 
+    1	Ana Silva	Ornamentação	Coroa de Flores Naturais Premium	2	450.00*/
+
+/* 3.2. Promoções e Descontos para clientes que não realizaram nenhuma compra ou contrato.
+Pergunta de negócio: Quais clientes cadastrados no sistema ainda não 
+contrataram nenhum serviço cemiterial nem realizaram nenhuma compra na loja, 
+ordenados por ordem alfabética? */
+SELECT 
+    c.idCliente AS 'Código do Cliente',
+    c.nome AS 'Nome do Cliente',
+    c.email AS 'E-mail de Contato',
+    c.telefone AS 'Telefone',
+    c.dataInscricao AS 'Data de Inscrição'
+FROM Cliente c
+LEFT JOIN Contrata co ON c.idCliente = co.idCliente
+LEFT JOIN Compra cp ON c.idCliente = cp.idCliente
+WHERE co.idCliente IS NULL AND cp.idCliente IS NULL
+ORDER BY c.nome ASC;
+-- Resultado encontrado:
+/* 5	Fernanda Lima	fernanda.lima@email.com	21977776666	2026-07-05 */
+
+/* 3.3. Verificando demanda para reajuste de preços.
+Pergunta de negócio: Qual é o desempenho financeiro e o volume de vendas 
+por categoria de produto, exibindo a quantidade de pedidos realizados, o 
+total de itens vendidos, o ticket médio líquido e o faturamento total 
+líquido, ordenados da categoria mais lucrativa para a menos lucrativa? */
+
+SELECT 
+    cat.idCategoria AS 'Código da Categoria',
+    cat.nome AS 'Categoria',
+    COUNT(co.idProduto) AS 'Total de Pedidos',
+    SUM(co.quantidade) AS 'Unidades Vendidas',
+    ROUND(AVG((p.preco * co.quantidade) - co.desconto), 2) AS 'Ticket Médio Líquido (R$)',
+    SUM((p.preco * co.quantidade) - co.desconto) AS 'Faturamento Líquido Total (R$)'
+FROM Categoria cat
+INNER JOIN Produto p ON cat.idCategoria = p.idCategoria
+INNER JOIN Compra co ON p.idProduto = co.idProduto
+GROUP BY cat.idCategoria, cat.nome
+ORDER BY SUM((p.preco * co.quantidade) - co.desconto) DESC;
+
+-- Resultado encontrado:
+/*  1	Urnas	3	3	3000.00	9000.00
+    3	Memoriais	3	3	1150.00	3450.00
+    2	Ornamentação	2	4	900.00	1800.00 */
