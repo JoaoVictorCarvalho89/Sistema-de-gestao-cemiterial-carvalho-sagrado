@@ -24,7 +24,7 @@ SELECT IdServico AS 'Código do Servico', nome AS 'Servico', preco AS 'Valor (R$
 -- CONSULTA 3: Listar todos os funcionários cadastrados
 SELECT * FROM Funcionario;
 SELECT nome FROM Funcionario; 
-SELECT IdFuncionario AS 'Código do Funcionario', cpfFuncionario AS 'CPF', nome AS 'Funcionario', ocupacao AS 'Ocupação', status_funcionario AS 'Status' FROM Funcionario;
+SELECT IdFuncionario AS 'Código do Funcionario', cpfFuncionario AS 'CPF', nome AS 'Funcionario', ocupacao AS 'Ocupação', idStatus AS 'Status' FROM Funcionario;
 
 -- CONSULTA 4: Listar todos os Unidades Regionais cadastrados
 SELECT * FROM UnidadeRegional;
@@ -44,7 +44,7 @@ SELECT idProduto AS 'Código do Produto', nome AS 'Produto', preco AS 'Valor (R$
 -- CONSULTA 7: Listar todos os jazigos cadastrados
 SELECT * FROM Jazigo;
 SELECT numero FROM Jazigo; 
-SELECT idJazigo AS 'Código do Jazigo', idUnidadeRegional AS 'Código da Unidade', numero AS 'Número do Jazigo', tipo AS 'Tipo do Jazigo', status_jazigo AS 'Status do Jazigo' FROM Jazigo;
+SELECT idJazigo AS 'Código do Jazigo', idUnidadeRegional AS 'Código da Unidade', numero AS 'Número do Jazigo', tipo AS 'Tipo do Jazigo', idStatus AS 'Status do Jazigo' FROM Jazigo;
 
 -- CONSULTA 8: Listar todos os falecidos cadastrados
 SELECT * FROM Falecido;
@@ -238,9 +238,8 @@ SELECT
     ocupacao, 
     idStatus
 FROM Funcionario
-WHERE idStatus = 'Ativo' OR idStatus = 'Inativo'
--- WHERE idStatus = 1
--- WHERE idStatus = 2
+-WHERE idStatus IN (1, 2); -- Status 1 = Ativo, Status 2 = Inativo
+-- WHERE idStatus = 'Ativo' OR idStatus = 'Inativo' -- Modelo antigo
 ; -- Fim da Inatrução
 -- Resultado:
 /* Nenhum resultado, todos os funcionários estão com status atualizado */
