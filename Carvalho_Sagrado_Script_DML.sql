@@ -347,3 +347,8 @@ WHERE idFuncionario = 6;
 WHERE Categoria = 'Urnas' OR Categoria = 'Ornamentação' OR Categoria = 'Memoriais'; */
 
 -- O bloco de código acima foi comentado, pois seu propósito já foi cumprido e não é mais necessário.
+
+-- Deletar qualquer coisa.
+DELETE FROM -- (Tabela)
+WHERE -- (Condição)
+; -- Fim da instrução
