@@ -274,8 +274,8 @@ VALUES
 
 INSERT INTO Funcionario (idFuncionario, cpfFuncionario, nome, telefone, ocupacao, idStatus, idUnidadeRegional)
 VALUES
-    (10, '88899900011', 'Didi Diana', '11988880000', 'Secretária', 1, 1),
-    (11, '99900011122', 'Abraão Pereira', '21999991111', 'Coveiro', 1, 2);
+    (8, '88899900011', 'Didi Diana', '11988880000', 'Secretária', 1, 1),
+    (9, '99900011122', 'Abraão Pereira', '21999991111', 'Coveiro', 1, 2);
 
 /* =========================================================================
     Cenário 10 — Auditoria e Atualização Cadastral/Operacional (8 UPDATES)
@@ -343,5 +343,7 @@ DELETE FROM Funcionario
 WHERE idFuncionario = 6;
 
 -- 3. Removendo produtos com categorias obsoletas (estáticas)
-DELETE FROM Produto 
-WHERE Categoria = 'Urnas' OR Categoria = 'Ornamentação' OR Categoria = 'Memoriais'';
+/* DELETE FROM Produto 
+WHERE Categoria = 'Urnas' OR Categoria = 'Ornamentação' OR Categoria = 'Memoriais'; */
+
+-- O bloco de código acima foi comentado, pois seu propósito já foi cumprido e não é mais necessário.
