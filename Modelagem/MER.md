@@ -65,4 +65,5 @@ O **CLIENTE** pode comprar **PRODUTOS** do cemitério (organizados por **CATEGOR
 
 ## 4. Diagrama Entidade e Relacionamento (DER)
 
+<img width="7885" height="5563" alt="image" src="https://github.com/user-attachments/assets/f6a65dc8-c670-4d8e-883f-8a5a803d8947" />
 
