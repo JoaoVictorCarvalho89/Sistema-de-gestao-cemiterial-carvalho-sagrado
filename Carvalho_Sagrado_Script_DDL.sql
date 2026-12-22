@@ -287,3 +287,29 @@ ALTER TABLE Contrata
     ADD CONSTRAINT fk_contrata_status
         FOREIGN KEY (idStatus)
         REFERENCES StatusOperacional(idStatus);
+
+/* =========================================================================
+    NORMALIZAÇÃO 1FN: DECOMPOSIÇÃO DO ATRIBUTO COMPOSTO ENDEREÇO EM CLIENTE E UNIDADE REGIONAL
+========================================================================= */
+
+-- 1. Desmembra o atributo composto endereço
+ALTER TABLE Cliente
+    ADD COLUMN logradouro VARCHAR(150) NOT NULL DEFAULT '' AFTER email,
+    ADD COLUMN numero VARCHAR(20) NOT NULL DEFAULT 'S/N' AFTER logradouro,
+    ADD COLUMN bairro VARCHAR(100) NOT NULL DEFAULT '' AFTER numero,
+    ADD COLUMN cidade VARCHAR(100) NOT NULL DEFAULT '' AFTER bairro,
+    ADD COLUMN uf CHAR(2) NOT NULL DEFAULT '' AFTER cidade,
+    ADD COLUMN cep VARCHAR(8) NOT NULL DEFAULT '' AFTER uf;
+
+-- 2. (Após migrar os dados existentes via UPDATE) Remove a coluna composta antiga. Isso também vale para Unidade Regional.
+
+ALTER TABLE UnidadeRegional
+    ADD COLUMN logradouro VARCHAR(150) NOT NULL DEFAULT '' AFTER nome,
+    ADD COLUMN numero VARCHAR(20) NOT NULL DEFAULT 'S/N' AFTER logradouro,
+    ADD COLUMN bairro VARCHAR(100) NOT NULL DEFAULT '' AFTER numero,
+    ADD COLUMN cidade VARCHAR(100) NOT NULL DEFAULT '' AFTER bairro,
+    ADD COLUMN uf CHAR(2) NOT NULL DEFAULT '' AFTER cidade,
+    ADD COLUMN cep VARCHAR(8) NOT NULL DEFAULT '' AFTER uf;
+
+/* ALTER TABLE Cliente DROP COLUMN endereco;
+ALTER TABLE UnidadeRegional DROP COLUMN endereco; */

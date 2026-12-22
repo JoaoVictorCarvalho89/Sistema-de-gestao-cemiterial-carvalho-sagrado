@@ -366,6 +366,21 @@ UPDATE Funcionario
 SET idStatus = 2 
 WHERE idFuncionario = 7;
 
+-- 9. Adequando Cliente e Unidade Regional a 1FN
+-- Migrando os dados existentes da coluna antiga para as novas colunas
+UPDATE Cliente SET logradouro = 'Rua das Flores',   numero = '123',  bairro = 'Jardim Paulista', cidade = 'São Paulo',      uf = 'SP', cep = '01401000' WHERE idCliente = 1;
+UPDATE Cliente SET logradouro = 'Av. Paulista',     numero = '1000', bairro = 'Bela Vista',      cidade = 'São Paulo',      uf = 'SP', cep = '01310100' WHERE idCliente = 2;
+UPDATE Cliente SET logradouro = 'Rua dos Pinheiros',numero = '45',   bairro = 'Botafogo',        cidade = 'Rio de Janeiro', uf = 'RJ', cep = '22250040' WHERE idCliente = 3;
+UPDATE Cliente SET logradouro = 'Rua Bahia',        numero = '500',  bairro = 'Centro',          cidade = 'Belo Horizonte', uf = 'MG', cep = '30160010' WHERE idCliente = 4;
+UPDATE Cliente SET logradouro = 'Av. das Américas', numero = '250',  bairro = 'Barra da Tijuca', cidade = 'Rio de Janeiro', uf = 'RJ', cep = '22640100' WHERE idCliente = 5;
+
+-- Unidade Regional
+UPDATE UnidadeRegional SET logradouro = 'Estrada do Carvalho', numero = '1500', bairro = 'Bosque da Paz', cidade = 'São Paulo',      uf = 'SP', cep = '04500000' WHERE idUnidadeRegional = 1;
+UPDATE UnidadeRegional SET logradouro = 'Av. das Palmeiras',   numero = '820',  bairro = 'Jardim Botânico', cidade = 'Rio de Janeiro', uf = 'RJ', cep = '22460000' WHERE idUnidadeRegional = 2;
+UPDATE UnidadeRegional SET logradouro = 'Rodovia Serra Verde', numero = '310',  bairro = 'Pampulha',        cidade = 'Belo Horizonte', uf = 'MG', cep = '31270000' WHERE idUnidadeRegional = 3;
+UPDATE UnidadeRegional SET logradouro = 'Rua das Acácias',     numero = '95',   bairro = 'Batel',           cidade = 'Curitiba',       uf = 'PR', cep = '80420000' WHERE idUnidadeRegional = 4;
+UPDATE UnidadeRegional SET logradouro = 'Av. Beira Rio',       numero = '410',  bairro = 'Moinhos de Vento',cidade = 'Porto Alegre',   uf = 'RS', cep = '90570000' WHERE idUnidadeRegional = 5;
+
 /* =========================================================================
     Cenário 11 — Expurgo de Registros Inválidos.
 ========================================================================= */
