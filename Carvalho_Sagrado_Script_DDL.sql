@@ -313,3 +313,35 @@ ALTER TABLE UnidadeRegional
 
 /* ALTER TABLE Cliente DROP COLUMN endereco;
 ALTER TABLE UnidadeRegional DROP COLUMN endereco; */
+
+-- 1. Criação da tabela Ocupacao (elimina repetição textual em Funcionario)
+CREATE TABLE IF NOT EXISTS Ocupacao (
+    idOcupacao INT UNSIGNED NOT NULL PRIMARY KEY,
+    nome VARCHAR(60) NOT NULL UNIQUE,
+    descricao VARCHAR(150) NOT NULL,
+    data_criacao DATE NOT NULL DEFAULT (CURRENT_DATE)
+);
+
+-- 2. Criação da tabela TipoJazigo (elimina repetição textual em Jazigo)
+CREATE TABLE IF NOT EXISTS TipoJazigo (
+    idTipoJazigo INT UNSIGNED NOT NULL PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL UNIQUE,
+    descricao VARCHAR(150) NOT NULL,
+    data_criacao DATE NOT NULL DEFAULT (CURRENT_DATE)
+);
+
+-- 3. Adiciona as colunas de FK nas tabelas Funcionario e Jazigo (mantendo DEFAULT temporário para migração)
+ALTER TABLE Funcionario
+    ADD COLUMN idOcupacao INT UNSIGNED NOT NULL DEFAULT 1 AFTER telefone,
+    ADD CONSTRAINT fk_funcionario_ocupacao
+        FOREIGN KEY (idOcupacao)
+        REFERENCES Ocupacao(idOcupacao);
+
+ALTER TABLE Jazigo
+    ADD COLUMN idTipoJazigo INT UNSIGNED NOT NULL DEFAULT 1 AFTER numero,
+    ADD CONSTRAINT fk_jazigo_tipo
+        FOREIGN KEY (idTipoJazigo)
+        REFERENCES TipoJazigo(idTipoJazigo);
+
+-- ALTER TABLE Funcionario DROP COLUMN ocupacao;
+-- ALTER TABLE Jazigo DROP COLUMN tipo;

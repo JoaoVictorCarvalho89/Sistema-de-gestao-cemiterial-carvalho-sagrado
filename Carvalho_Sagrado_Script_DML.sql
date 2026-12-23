@@ -366,21 +366,6 @@ UPDATE Funcionario
 SET idStatus = 2 
 WHERE idFuncionario = 7;
 
--- 9. Adequando Cliente e Unidade Regional a 1FN
--- Migrando os dados existentes da coluna antiga para as novas colunas
-UPDATE Cliente SET logradouro = 'Rua das Flores',   numero = '123',  bairro = 'Jardim Paulista', cidade = 'São Paulo',      uf = 'SP', cep = '01401000' WHERE idCliente = 1;
-UPDATE Cliente SET logradouro = 'Av. Paulista',     numero = '1000', bairro = 'Bela Vista',      cidade = 'São Paulo',      uf = 'SP', cep = '01310100' WHERE idCliente = 2;
-UPDATE Cliente SET logradouro = 'Rua dos Pinheiros',numero = '45',   bairro = 'Botafogo',        cidade = 'Rio de Janeiro', uf = 'RJ', cep = '22250040' WHERE idCliente = 3;
-UPDATE Cliente SET logradouro = 'Rua Bahia',        numero = '500',  bairro = 'Centro',          cidade = 'Belo Horizonte', uf = 'MG', cep = '30160010' WHERE idCliente = 4;
-UPDATE Cliente SET logradouro = 'Av. das Américas', numero = '250',  bairro = 'Barra da Tijuca', cidade = 'Rio de Janeiro', uf = 'RJ', cep = '22640100' WHERE idCliente = 5;
-
--- Unidade Regional
-UPDATE UnidadeRegional SET logradouro = 'Estrada do Carvalho', numero = '1500', bairro = 'Bosque da Paz', cidade = 'São Paulo',      uf = 'SP', cep = '04500000' WHERE idUnidadeRegional = 1;
-UPDATE UnidadeRegional SET logradouro = 'Av. das Palmeiras',   numero = '820',  bairro = 'Jardim Botânico', cidade = 'Rio de Janeiro', uf = 'RJ', cep = '22460000' WHERE idUnidadeRegional = 2;
-UPDATE UnidadeRegional SET logradouro = 'Rodovia Serra Verde', numero = '310',  bairro = 'Pampulha',        cidade = 'Belo Horizonte', uf = 'MG', cep = '31270000' WHERE idUnidadeRegional = 3;
-UPDATE UnidadeRegional SET logradouro = 'Rua das Acácias',     numero = '95',   bairro = 'Batel',           cidade = 'Curitiba',       uf = 'PR', cep = '80420000' WHERE idUnidadeRegional = 4;
-UPDATE UnidadeRegional SET logradouro = 'Av. Beira Rio',       numero = '410',  bairro = 'Moinhos de Vento',cidade = 'Porto Alegre',   uf = 'RS', cep = '90570000' WHERE idUnidadeRegional = 5;
-
 /* =========================================================================
     Cenário 11 — Expurgo de Registros Inválidos.
 ========================================================================= */
@@ -400,3 +385,58 @@ WHERE idFuncionario = 6;
 WHERE Categoria = 'Urnas' OR Categoria = 'Ornamentação' OR Categoria = 'Memoriais'; */
 
 -- O bloco de código acima foi comentado, pois seu propósito já foi cumprido e não é mais necessário.
+
+/* =========================================================================
+    Cenário 12 — Normalização 3FN (Ocupação de Funcionários e Tipo de Jazigo)
+========================================================================= */
+
+-- 1. Inserção das Ocupações oficiais do cemitério
+INSERT INTO Ocupacao (idOcupacao, nome, descricao, data_criacao)
+VALUES
+    (1, 'Sepultador', 'Responsável pela abertura, sepultamento, exumação e lacração técnica de jazigos.', '2026-02-01'),
+    (2, 'Atendente Comercial', 'Atendimento às famílias, venda de planos, jazigos, urnas e suporte contratual.', '2026-02-01'),
+    (3, 'Tanatopractor', 'Especialista em higienização, conservação e preparação estética para velório.', '2026-02-01'),
+    (4, 'Gerente Operacional', 'Coordenação das equipes de campo, cerimoniais e gestão administrativa da unidade.', '2026-02-01'),
+    (5, 'Jardineiro', 'Manutenção paisagística, poda e conservação estética das áreas verdes e túmulos.', '2026-02-01'),
+    (6, 'Secretária', 'Apoio administrativo, controle documental, certidões de óbito e recepção.', '2026-02-01');
+
+-- 2. Inserção dos Tipos de Jazigo oficiais
+INSERT INTO TipoJazigo (idTipoJazigo, nome, descricao, data_criacao)
+VALUES
+    (1, 'Perpétuo Familiar', 'Jazigo subterrâneo perpétuo com múltiplas gavetas para membros da mesma família.', '2026-02-01'),
+    (2, 'Individual', 'Sepultura unitária padrão destinada a um único sepultamento.', '2026-02-01'),
+    (3, 'Gaveta Individual', 'Lóculo vertical unitário em galeria coberta com vedação hermética.', '2026-02-01'),
+    (4, 'Jardim Familiar', 'Lote ajardinado a céu aberto com lápide horizontal e múltiplas vagas familiares.', '2026-02-01'),
+    (5, 'Jazigo Perpétuo Familiar Luxo - Ala Norte', 'Mausoléu familiar revestido em granito nobre localizado na Ala Norte.', '2026-02-01'),
+    (6, 'Jazigo Perpétuo Familiar Luxo - Ala Sul', 'Mausoléu familiar revestido em granito nobre localizado na Ala Sul.', '2026-02-01');
+
+-- 9. Adequando tabelas à 1FN
+-- Migrando os dados existentes da coluna endereço antiga para as novas colunas atômicas
+UPDATE Cliente SET logradouro = 'Rua das Flores',   numero = '123',  bairro = 'Jardim Paulista', cidade = 'São Paulo',      uf = 'SP', cep = '01401000' WHERE idCliente = 1;
+UPDATE Cliente SET logradouro = 'Av. Paulista',     numero = '1000', bairro = 'Bela Vista',      cidade = 'São Paulo',      uf = 'SP', cep = '01310100' WHERE idCliente = 2;
+UPDATE Cliente SET logradouro = 'Rua dos Pinheiros',numero = '45',   bairro = 'Botafogo',        cidade = 'Rio de Janeiro', uf = 'RJ', cep = '22250040' WHERE idCliente = 3;
+UPDATE Cliente SET logradouro = 'Rua Bahia',        numero = '500',  bairro = 'Centro',          cidade = 'Belo Horizonte', uf = 'MG', cep = '30160010' WHERE idCliente = 4;
+UPDATE Cliente SET logradouro = 'Av. das Américas', numero = '250',  bairro = 'Barra da Tijuca', cidade = 'Rio de Janeiro', uf = 'RJ', cep = '22640100' WHERE idCliente = 5;
+
+-- Unidade Regional
+UPDATE UnidadeRegional SET logradouro = 'Estrada do Carvalho', numero = '1500', bairro = 'Bosque da Paz', cidade = 'São Paulo',      uf = 'SP', cep = '04500000' WHERE idUnidadeRegional = 1;
+UPDATE UnidadeRegional SET logradouro = 'Av. das Palmeiras',   numero = '820',  bairro = 'Jardim Botânico', cidade = 'Rio de Janeiro', uf = 'RJ', cep = '22460000' WHERE idUnidadeRegional = 2;
+UPDATE UnidadeRegional SET logradouro = 'Rodovia Serra Verde', numero = '310',  bairro = 'Pampulha',        cidade = 'Belo Horizonte', uf = 'MG', cep = '31270000' WHERE idUnidadeRegional = 3;
+UPDATE UnidadeRegional SET logradouro = 'Rua das Acácias',     numero = '95',   bairro = 'Batel',           cidade = 'Curitiba',       uf = 'PR', cep = '80420000' WHERE idUnidadeRegional = 4;
+UPDATE UnidadeRegional SET logradouro = 'Av. Beira Rio',       numero = '410',  bairro = 'Moinhos de Vento',cidade = 'Porto Alegre',   uf = 'RS', cep = '90570000' WHERE idUnidadeRegional = 5;
+
+-- Migração das ocupações dos funcionários ativos (IDs 1 a 9, exceto 6 já excluído)
+UPDATE Funcionario SET idOcupacao = 1 WHERE idFuncionario IN (1, 7, 9); -- Sepultador (Carlos, Fernando, Abraão)
+UPDATE Funcionario SET idOcupacao = 2 WHERE idFuncionario = 2;           -- Atendente Comercial (Beatriz)
+UPDATE Funcionario SET idOcupacao = 3 WHERE idFuncionario = 3;           -- Tanatopractor (João Paulo)
+UPDATE Funcionario SET idOcupacao = 4 WHERE idFuncionario = 4;           -- Gerente Operacional (Luciana)
+UPDATE Funcionario SET idOcupacao = 5 WHERE idFuncionario = 5;           -- Jardineiro (Ricardo)
+UPDATE Funcionario SET idOcupacao = 6 WHERE idFuncionario = 8;           -- Secretária (Didi Diana)
+
+-- 4. Migração dos tipos de jazigo existentes (IDs 1 a 8)
+UPDATE Jazigo SET idTipoJazigo = 5 WHERE idJazigo = 1;           -- Jazigo Perpétuo Familiar Luxo - Ala Norte
+UPDATE Jazigo SET idTipoJazigo = 2 WHERE idJazigo = 2;           -- Individual
+UPDATE Jazigo SET idTipoJazigo = 1 WHERE idJazigo = 3;           -- Perpétuo Familiar
+UPDATE Jazigo SET idTipoJazigo = 3 WHERE idJazigo IN (4, 7);     -- Gaveta Individual
+UPDATE Jazigo SET idTipoJazigo = 4 WHERE idJazigo IN (5, 8);     -- Jardim Familiar
+UPDATE Jazigo SET idTipoJazigo = 6 WHERE idJazigo = 6;           -- Jazigo Perpétuo Familiar Luxo - Ala Sul
