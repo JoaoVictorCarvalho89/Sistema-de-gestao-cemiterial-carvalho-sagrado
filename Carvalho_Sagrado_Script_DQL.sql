@@ -24,7 +24,7 @@ SELECT IdServico AS 'Código do Servico', nome AS 'Servico', preco AS 'Valor (R$
 -- CONSULTA 3: Listar todos os funcionários cadastrados
 SELECT * FROM Funcionario;
 SELECT nome FROM Funcionario; 
-SELECT IdFuncionario AS 'Código do Funcionario', cpfFuncionario AS 'CPF', nome AS 'Funcionario', ocupacao AS 'Ocupação', idStatus AS 'Status' FROM Funcionario;
+SELECT idFuncionario AS 'Código do Funcionario', cpfFuncionario AS 'CPF', nome AS 'Funcionario', idOcupacao AS 'Código da Ocupação', idStatus AS 'Status' FROM Funcionario;
 
 -- CONSULTA 4: Listar todos os Unidades Regionais cadastrados
 SELECT * FROM UnidadeRegional;
@@ -44,7 +44,7 @@ SELECT idProduto AS 'Código do Produto', nome AS 'Produto', preco AS 'Valor (R$
 -- CONSULTA 7: Listar todos os jazigos cadastrados
 SELECT * FROM Jazigo;
 SELECT numero FROM Jazigo; 
-SELECT idJazigo AS 'Código do Jazigo', idUnidadeRegional AS 'Código da Unidade', numero AS 'Número do Jazigo', tipo AS 'Tipo do Jazigo', idStatus AS 'Status do Jazigo' FROM Jazigo;
+SELECT idJazigo AS 'Código do Jazigo', idUnidadeRegional AS 'Código da Unidade', numero AS 'Número do Jazigo', idTipoJazigo AS 'Código do Tipo', idStatus AS 'Status do Jazigo' FROM Jazigo;
 
 -- CONSULTA 8: Listar todos os falecidos cadastrados
 SELECT * FROM Falecido;
@@ -66,13 +66,23 @@ SELECT * FROM Compra;
 SELECT data_compra FROM Compra; 
 SELECT idCliente AS 'Código do Cliente', idProduto AS 'Código do Produto', data_compra AS 'Data da Compra' FROM Compra;
 
---CONSULTA 12: listar todos os status operacionais cadastrados
+-- CONSULTA 12: listar todos os status operacionais cadastrados
 SELECT * FROM StatusOperacional;
 SELECT nome FROM StatusOperacional;
 SELECT idStatus AS 'Código do Status', nome AS 'Nome do Status' FROM StatusOperacional;
 
+-- CONSULTA 13: Listar todas as ocupações cadastradas
+SELECT * FROM Ocupacao;
+SELECT nome FROM Ocupacao;
+SELECT idOcupacao AS 'Código da Ocupação', nome AS 'Nome da Ocupação' FROM Ocupacao;
+
+-- CONSULTA 14: Listar todos os tipos de jazigo cadastrados
+SELECT * FROM TipoJazigo;
+SELECT nome FROM TipoJazigo;
+SELECT idTipoJazigo AS 'Código do Tipo de Jazigo', nome AS 'Tipo de Jazigo' FROM TipoJazigo;
+
 -- -------------------------------------------------------------------------
--- CONSULTA 3: Cruzamento de Dados (INNER JOIN e LEFT JOIN)
+-- Cruzamento de Dados (INNER JOIN e LEFT JOIN)
 -- -------------------------------------------------------------------------
 
 -- Cliente e Serviço
@@ -124,9 +134,11 @@ SELECT
     f.nome AS 'Nome do Falecido',
     j.idJazigo AS 'Código do Jazigo',
     j.numero AS 'Número do Jazigo',
-    j.tipo AS 'Tipo de Jazigo'
-FROM Falecido f INNER JOIN Jazigo j ON f.idJazigo = j.idJazigo
--- FROM Falecido f LEFT JOIN Jazigo j ON f.idJazigo = j.idJazigo
+    tj.nome AS 'Tipo de Jazigo'
+FROM Falecido f 
+INNER JOIN Jazigo j ON f.idJazigo = j.idJazigo
+INNER JOIN TipoJazigo tj ON j.idTipoJazigo = tj.idTipoJazigo
+-- FROM Falecido f LEFT JOIN Jazigo j ON f.idJazigo = j.idJazigo LEFT JOIN TipoJazigo tj ON j.idTipoJazigo = tj.idTipoJazigo
 ; -- fim da instrução
 
 -- Unidade Regional e Funcionário
@@ -153,13 +165,14 @@ WHERE idProduto IN (1, 4);
 
 -- 2. Rotina de vistoria e manutenção de Jazigos
 SELECT 
-    idJazigo, 
-    numero, 
-    tipo, 
-    idStatus, 
-    data_ultima_manutencao,
+    j.idJazigo, 
+    j.numero, 
+    tj.nome AS 'tipo de jazigo', 
+    j.idStatus, 
+    j.data_ultima_manutencao,
     DATEDIFF(CURDATE(), data_ultima_manutencao) AS dias_sem_manutencao
-FROM Jazigo
+FROM Jazigo j
+INNER JOIN TipoJazigo tj ON j.idTipoJazigo = tj.idTipoJazigo
 WHERE data_ultima_manutencao <= DATE_SUB(CURDATE(), INTERVAL 180 DAY);
 -- Resultado:
 /*  6	401	Jazigo Perpétuo Familiar Luxo - Ala Sul	3	2026-03-15	268
@@ -196,14 +209,15 @@ WHERE data_contratacao >= DATE_SUB(CURDATE(), INTERVAL 30 DAY);
 SELECT 
     j.idJazigo, 
     j.numero, 
-    j.tipo, 
+    tj.nome AS tipo_jazigo, 
     j.vagas, 
     j.idStatus AS 'Status do Jazigo',
     COUNT(f.idFalecido) AS total_sepultados
 FROM Jazigo j
+INNER JOIN TipoJazigo tj ON j.idTipoJazigo = tj.idTipoJazigo
 INNER JOIN Falecido f ON j.idJazigo = f.idJazigo
 -- LEFT JOIN Falecido f ON j.idJazigo = f.idJazigo
-GROUP BY j.idJazigo, j.numero, j.tipo, j.vagas, j.idStatus
+GROUP BY j.idJazigo, j.numero, tj.nome, j.vagas, j.idStatus
 HAVING COUNT(f.idFalecido) >= j.vagas 
 -- HAVING COUNT(f.idFalecido) < j.vagas -- vagas disponíveis
 ; -- Fim da instrução
@@ -233,11 +247,12 @@ WHERE co.data_contratacao < '2026-07-01'; -- Data do último contrato registrado
 
 -- 6. Funcionários com status estático (Desatualizado), ativos e inativos.
 SELECT 
-    idFuncionario, 
-    nome AS 'Nome do Funcionário', 
-    ocupacao, 
-    idStatus
-FROM Funcionario
+    f.idFuncionario, 
+    f.nome AS 'Nome do Funcionário', 
+    o.nome AS ocupacao, 
+    f.idStatus
+FROM Funcionario f
+INNER JOIN Ocupacao o ON f.idOcupacao = o.idOcupacao
 WHERE idStatus IN (1, 2); -- Status 1 = Ativo, Status 2 = Inativo
 -- WHERE idStatus = 'Ativo' OR idStatus = 'Inativo' -- Modelo antigo
 ; -- Fim da Instrução
