@@ -75,5 +75,6 @@ O **CLIENTE** (com dados cadastrais e endereço atômico na **1FN**) pode compra
 
 ## 4. Diagrama Entidade e Relacionamento (DER)
 
-<img width="8192" height="7699" alt="image" src="https://github.com/user-attachments/assets/83cf4171-703a-4ddf-9333-796fb961b4b5" />
+<img width="8192" height="7699" alt="Diagrama conceitual Cemitério Carvalho Sagrado 23_12_26" src="https://github.com/user-attachments/assets/d0e2bca2-1471-4477-bcb1-acff73215941" />
+
 
