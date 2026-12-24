@@ -75,5 +75,5 @@ O **CLIENTE** (com dados cadastrais e endereço atômico na **1FN**) pode compra
 
 ## 4. Diagrama Entidade e Relacionamento (DER)
 
-<!-- Substitua a imagem abaixo após exportar a nova versão do DER no MySQL Workbench (Database > Reverse Engineer) contendo as tabelas Ocupacao, TipoJazigo e os campos atômicos de endereço -->
-<img width="7885" height="5563" alt="image" src="https://github.com/user-attachments/assets/f6a65dc8-c670-4d8e-883f-8a5a803d8947" />
+<img width="8192" height="7699" alt="image" src="https://github.com/user-attachments/assets/83cf4171-703a-4ddf-9333-796fb961b4b5" />
+
